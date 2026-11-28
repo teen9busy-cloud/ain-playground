@@ -2,15 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>아인이의 놀이터</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>아인이의 놀이터 🦖</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;
+  --ink:#1f2937;--muted:#64748b;--line:#e2e8f0;
   --green:#22c55e;--purple:#a855f7;--blue:#3b82f6;--pink:#ec4899;
   --orange:#f97316;--sky:#0ea5e9;--rose:#f43f5e;--violet:#8b5cf6;--slate:#64748b;
+  --gold:#f59e0b;--gold-light:#fef3c7;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
@@ -18,126 +19,430 @@ body{
   font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
   color:var(--ink);
   background:
-    radial-gradient(1000px 500px at 12% -8%, #dbeafe 0%, transparent 60%),
-    radial-gradient(900px 460px at 92% 4%, #fce7f3 0%, transparent 58%),
+    radial-gradient(1000px 500px at 10% -8%, #dbeafe 0%, transparent 60%),
+    radial-gradient(900px 460px at 90% 4%, #fce7f3 0%, transparent 58%),
     radial-gradient(800px 500px at 50% 108%, #dcfce7 0%, transparent 62%),
-    #fdfcfb;
+    #f8fafc;
   min-height:100vh;overflow-x:hidden;
   display:flex;flex-direction:column;align-items:center;
-  padding:24px 18px 40px;
+  padding:20px 16px 40px;
 }
 a{text-decoration:none;color:inherit}
 
-header{text-align:center;margin-bottom:26px}
-.hi{font-size:18px;color:var(--muted);margin:0 0 8px;letter-spacing:.04em}
-h1{margin:0;font-size:clamp(39px,7vw,70px);
-   background:linear-gradient(100deg,#3b82f6,#a855f7 45%,#ec4899);
-   -webkit-background-clip:text;background-clip:text;color:transparent;
-   filter:drop-shadow(0 3px 6px rgba(0,0,0,.06))}
-.tag{margin:12px 0 0;font-size:clamp(17px,3vw,22px);color:var(--muted)}
-.count{display:inline-block;margin-top:14px;background:#fff;border:1px solid var(--line);
-  border-radius:999px;padding:9px 20px;font-size:17px;color:var(--muted);
-  box-shadow:0 2px 8px rgba(0,0,0,.04)}
+header{text-align:center;margin-bottom:20px;max-width:960px;width:100%}
+.hi{font-size:clamp(16px,2.2vw,20px);color:var(--muted);margin:0 0 6px;letter-spacing:.04em}
+h1{
+  margin:0;font-size:clamp(38px,7.5vw,66px);
+  background:linear-gradient(100deg,#2563eb,#9333ea 48%,#e11d48);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.08));
+  line-height:1.2;
+}
+.tag{margin:10px 0 14px;font-size:clamp(16px,2.6vw,22px);color:var(--muted)}
 
+/* 상단 컨트롤 바 (카테고리 & 순서 관리) */
+.controls-wrap{
+  width:100%;max-width:1180px;
+  display:flex;flex-direction:column;gap:12px;
+  align-items:center;margin-bottom:22px;
+}
+
+/* 카테고리 탭 */
+.cat-bar{
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:#ffffff;padding:6px;border-radius:999px;
+  border:2px solid var(--line);box-shadow:0 3px 12px rgba(0,0,0,.04);
+}
+.cat-btn{
+  background:transparent;border:none;font-family:inherit;
+  font-size:clamp(15px,2.2vw,18px);color:var(--muted);
+  padding:10px 18px;border-radius:999px;cursor:pointer;
+  display:flex;align-items:center;gap:6px;transition:all .15s ease;
+  min-height:46px;white-space:nowrap;
+}
+.cat-btn.active{
+  background:var(--blue);color:#ffffff;
+  box-shadow:0 3px 8px rgba(59,130,246,.35);font-weight:bold;
+}
+
+/* 순서 관리 도구 모음 */
+.order-bar{
+  display:flex;gap:10px;align-items:center;justify-content:space-between;
+  width:100%;max-width:1180px;padding:0 6px;flex-wrap:wrap;
+}
+.count-pill{
+  font-size:16px;color:var(--muted);background:#ffffff;
+  border:1px solid var(--line);border-radius:999px;
+  padding:8px 18px;box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.order-tools{
+  display:flex;gap:8px;align-items:center;
+}
+.tool-btn{
+  background:#ffffff;border:2px solid #cbd5e1;color:#475569;
+  border-radius:14px;padding:8px 16px;font-size:15px;font-family:inherit;
+  cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.05);
+  display:flex;align-items:center;gap:6px;min-height:42px;
+  transition:all .12s ease;
+}
+.tool-btn:active{transform:scale(0.96)}
+.tool-btn.active{
+  background:#fef3c7;border-color:#f59e0b;color:#92400e;
+  box-shadow:0 2px 8px rgba(245,158,11,.25);font-weight:bold;
+}
+
+/* 카드 그리드 */
 .grid{
   width:100%;max-width:1180px;
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-  gap:20px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:22px;
 }
-.card{
-  background:#fff;border-radius:26px;padding:24px 22px 22px;
-  border:1px solid var(--line);
-  box-shadow:0 6px 18px rgba(15,23,42,.06);
-  display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
-  transition:transform .16s ease, box-shadow .16s ease;
-  min-height:230px;
-}
-.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(15,23,42,.12)}
-.card:active{transform:translateY(-1px)}
-.card::before{content:'';position:absolute;inset:0 0 auto 0;height:8px;background:var(--accent,#94a3b8)}
-.emoji{font-size:58px;line-height:1.1}
-.card h2{margin:0;font-size:29px;font-weight:normal}
-.card p{margin:0;font-size:18px;line-height:1.55;color:var(--muted);flex:1 0 auto}
-.skill{align-self:flex-start;font-size:15px;padding:8px 15px;border-radius:999px;
-  background:var(--soft,#f1f5f9);color:var(--accent,#475569)}
-.recent{position:absolute;top:16px;right:16px;font-size:14px;background:#fef3c7;color:#92400e;
-  padding:5px 13px;border-radius:999px}
 
-footer{margin-top:34px;text-align:center;color:#9ca3af;font-size:16px;line-height:1.9}
-footer a{color:#9ca3af;border-bottom:1px dotted #d1d5db}
-.err{background:#fff;border:2px dashed #fca5a5;color:#b91c1c;border-radius:16px;
-  padding:20px 24px;font-size:18px;max-width:560px;text-align:center}
+/* 개별 게임 카드 */
+.card{
+  background:#ffffff;border-radius:28px;padding:26px 22px 22px;
+  border:3px solid var(--card-border,#e2e8f0);
+  box-shadow:0 8px 20px rgba(15,23,42,.07);
+  display:flex;flex-direction:column;gap:12px;position:relative;
+  transition:transform .18s ease, box-shadow .18s ease;
+  min-height:245px;cursor:pointer;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(15,23,42,.13)}
+.card:active{transform:translateY(-2px)}
+.card::before{
+  content:'';position:absolute;inset:0 0 auto 0;height:10px;
+  background:var(--accent,#94a3b8);border-radius:26px 26px 0 0;
+}
+
+/* 최애 별표 찜하기 버튼 */
+.fav-btn{
+  position:absolute;top:16px;right:16px;z-index:10;
+  background:rgba(255,255,255,0.92);border:2px solid #e2e8f0;
+  border-radius:999px;width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;cursor:pointer;transition:transform .15s ease, background .15s ease;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+.fav-btn:hover{transform:scale(1.15)}
+.fav-btn:active{transform:scale(0.9)}
+.fav-btn.is-fav{
+  background:#fef3c7;border-color:#f59e0b;color:#f59e0b;
+}
+
+/* 방금 했어요 배지 */
+.recent-badge{
+  position:absolute;top:18px;left:20px;font-size:13px;
+  background:#dbeafe;color:#1e40af;padding:4px 12px;
+  border-radius:999px;font-weight:bold;border:1px solid #bfdbfe;
+}
+
+/* 이모지 및 타이틀 */
+.emoji-box{
+  font-size:clamp(64px,7.5vw,76px);line-height:1.1;
+  margin-top:6px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.06));
+}
+.card h2{
+  margin:0;font-size:clamp(26px,4vw,32px);font-weight:normal;
+  color:var(--ink);letter-spacing:-0.5px;
+}
+.card p{
+  margin:0;font-size:17px;line-height:1.55;color:var(--muted);
+  flex:1 0 auto;word-break:keep-all;
+}
+.skill-tag{
+  align-self:flex-start;font-size:14px;padding:7px 14px;border-radius:999px;
+  background:var(--soft,#f1f5f9);color:var(--accent,#475569);
+  font-weight:bold;margin-top:4px;
+}
+
+/* 순서 편집 모드 시 카드 내 이동 버튼 바 */
+.reorder-bar{
+  display:none;gap:6px;margin-top:8px;padding-top:10px;
+  border-top:2px dashed #e2e8f0;
+}
+.edit-mode .reorder-bar{display:flex}
+.move-btn{
+  flex:1;background:#f1f5f9;border:2px solid #cbd5e1;color:#334155;
+  border-radius:10px;padding:8px 4px;font-size:13px;font-family:inherit;
+  cursor:pointer;white-space:nowrap;transition:background .1s ease;
+}
+.move-btn:active{background:#e2e8f0}
+.move-btn.top-btn{
+  background:#e0e7ff;border-color:#818cf8;color:#3730a3;font-weight:bold;
+}
+
+footer{
+  margin-top:45px;text-align:center;color:#94a3b8;font-size:17px;
+  line-height:1.9;max-width:600px;
+}
+
+/* 넷북 및 작은 화면 반응형 최적화 */
+@media (max-width: 680px){
+  body{padding:14px 10px 30px}
+  .grid{grid-template-columns:1fr;gap:16px}
+  .card{padding:22px 18px 18px;min-height:220px}
+  .cat-bar{border-radius:18px}
+  .order-bar{justify-content:center}
+}
 </style>
 </head>
 <body>
 
 <header>
-  <p class="hi">7살 아인이를 위한</p>
+  <p class="hi">🦖 7살 아인이를 위한 놀이터</p>
   <h1>아인이의 놀이터</h1>
-  <p class="tag">놀면서 배우는 게임들 — 하고 싶은 걸 눌러보세요!</p>
-  <span class="count" id="count">불러오는 중…</span>
+  <p class="tag">놀면서 똑똑해지는 재미있는 게임들 — 하고 싶은 걸 눌러보세요!</p>
+
+  <div class="controls-wrap">
+    <!-- 카테고리 필터 탭 -->
+    <nav class="cat-bar" id="cat-bar">
+      <button class="cat-btn active" data-cat="all">전체 🎈</button>
+      <button class="cat-btn" data-cat="math">수·연산 🧮</button>
+      <button class="cat-btn" data-cat="lang">한글·상식 🔤</button>
+      <button class="cat-btn" data-cat="puzzle">공간·퍼즐 🧩</button>
+      <button class="cat-btn" data-cat="battle">신나는 대결 🐂</button>
+    </nav>
+
+    <!-- 순서 관리 툴 바 -->
+    <div class="order-bar">
+      <span class="count-pill" id="count-pill">게임 불러오는 중…</span>
+      <div class="order-tools">
+        <button class="tool-btn" id="fav-sort-btn">⭐ 찜한 게임 맨 앞으로</button>
+        <button class="tool-btn" id="edit-mode-btn">⚙️ 순서 바꾸기</button>
+        <button class="tool-btn" id="reset-order-btn" style="display:none">🔄 기본 순서</button>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main class="grid" id="grid"></main>
 
 <footer>
-  아인이와 함께 매일매일 재미있게 놀아요! 🦖🎈
+  아인이와 함께 매일매일 재미있고 신나게 놀아요! 🦖🎈
 </footer>
 
 <script>
 "use strict";
 
-/* games.json을 못 읽는 경우(오프라인·file://)를 위한 기본 목록 */
-const FALLBACK={games:[
- {id:'sudoku',title:'스도쿠 대탐험',emoji:'🧩',desc:'가로·세로·네모에 하나씩 쏙쏙! 원리부터 배우는 스도쿠.',skill:'논리력 · 집중',file:'games/sudoku.html',color:'purple'},
- {id:'maze',title:'미로 대탐험',emoji:'🌀',desc:'공룡·자동차·로켓을 골라서 미로를 탈출해요.',skill:'길찾기 · 방향 감각',file:'games/maze.html',color:'green'},
- {id:'math',title:'큐브 산수',emoji:'🧮',desc:'더하기·빼기·곱하기·나누기를 블록으로 배워요.',skill:'수와 연산',file:'games/math.html',color:'purple'},
- {id:'coding',title:'코딩 대탐험',emoji:'🤖',desc:'명령을 순서대로 놓아 로봇을 움직여요.',skill:'순서 · 논리',file:'games/coding.html',color:'blue'},
- {id:'puzzle',title:'그림 퍼즐',emoji:'🧩',desc:'여섯 가지 그림을 조각으로 맞춰요.',skill:'공간 지각',file:'games/puzzle.html',color:'pink'},
- {id:'clock',title:'시계 읽기',emoji:'🕐',desc:'짧은 바늘·긴 바늘을 읽어요.',skill:'시간 개념',file:'games/clock.html',color:'orange'},
- {id:'memory',title:'기억력 짝 맞추기',emoji:'🃏',desc:'카드를 뒤집어 짝을 찾아요.',skill:'기억력 · 집중',file:'games/memory.html',color:'sky'},
- {id:'hangul',title:'한글 낱말 만들기',emoji:'🔤',desc:'그림을 보고 낱말을 완성해요.',skill:'한글 · 어휘',file:'games/hangul.html',color:'rose'},
- {id:'pattern',title:'규칙 찾기',emoji:'🔍',desc:'규칙을 찾아 빈칸을 채워요.',skill:'규칙 · 추론',file:'games/pattern.html',color:'violet'}
-]};
+/* 12종 전체 게임 FALLBACK (오프라인 및 로컬 완벽 대응) */
+const FALLBACK = {
+  games: [
+    {id:'sudoku',title:'스도쿠 대탐험',emoji:'🔢',desc:'가로·세로·네모에 하나씩 쏙쏙! 원리부터 쉽게 배우는 스도쿠.',skill:'논리 추론 · 집중력',file:'games/sudoku.html',color:'violet',category:'math'},
+    {id:'maze',title:'미로 대탐험',emoji:'🌀',desc:'공룡·자동차·로켓을 골라서 미로를 탈출해요. 지나온 길이 보여요.',skill:'길찾기 · 방향 감각',file:'games/maze.html',color:'green',category:'puzzle'},
+    {id:'math',title:'큐브 산수',emoji:'🧮',desc:'더하기·빼기·곱하기·나누기를 알록달록 블록으로 눈으로 배워요.',skill:'수와 연산',file:'games/math.html',color:'purple',category:'math'},
+    {id:'coding',title:'코딩 대탐험',emoji:'🤖',desc:'상·하·좌·우 명령을 순서대로 놓아 로봇을 배터리까지 보내요.',skill:'순서 · 논리',file:'games/coding.html',color:'blue',category:'math'},
+    {id:'puzzle',title:'그림 퍼즐',emoji:'🧩',desc:'공룡 정글, 우주, 바닷속 등 멋진 그림을 조각으로 맞춰요.',skill:'공간 지각 · 집중',file:'games/puzzle.html',color:'pink',category:'puzzle'},
+    {id:'clock',title:'시계 읽기',emoji:'🕐',desc:'짧은 바늘·긴 바늘을 읽고, 직접 바늘을 돌려 시간을 맞춰요.',skill:'시간 개념',file:'games/clock.html',color:'orange',category:'math'},
+    {id:'memory',title:'기억력 짝 맞추기',emoji:'🃏',desc:'같은 그림과 숫자 짝을 기억해서 뒤집어 찾아요.',skill:'기억력 · 집중',file:'games/memory.html',color:'sky',category:'puzzle'},
+    {id:'hangul',title:'한글 낱말 만들기',emoji:'🔤',desc:'그림을 보고 글자 조각을 순서대로 눌러 낱말을 완성해요.',skill:'한글 · 어휘',file:'games/hangul.html',color:'rose',category:'lang'},
+    {id:'pattern',title:'규칙 찾기',emoji:'🔍',desc:'그림과 숫자가 줄지어 있어요. 규칙을 찾아 빈칸을 채워요.',skill:'규칙 · 추론',file:'games/pattern.html',color:'violet',category:'math'},
+    {id:'bull',title:'소싸움 대회',emoji:'🐂',desc:'문제를 맞히면 내 소가 힘차게 밀어붙여요! 신나는 소싸움.',skill:'여러 과목 · 대결',file:'games/bull.html',color:'orange',category:'battle'},
+    {id:'spot',title:'틀린 그림 찾기',emoji:'🔎',desc:'공룡 숲·우주·바닷속 등 그림에서 다른 곳을 찾아요.',skill:'관찰력 · 집중',file:'games/spot.html',color:'slate',category:'puzzle'},
+    {id:'world-flags',title:'아인이의 세계 대탐험',emoji:'🌎',desc:'세계수도송에 나오는 국기와 나라, 수도를 맞춰요!',skill:'세계 지리 · 상식',file:'games/world-flags.html',color:'blue',category:'lang'}
+  ]
+};
 
-const SOFT={green:'#dcfce7',purple:'#f3e8ff',blue:'#dbeafe',pink:'#fce7f3',
-  orange:'#ffedd5',sky:'#e0f2fe',rose:'#ffe4e6',violet:'#ede9fe',slate:'#f1f5f9'};
+const SOFT = {
+  green:'#e8fbeb',purple:'#f3e8ff',blue:'#e0f2fe',pink:'#fce7f3',
+  orange:'#ffedd5',sky:'#e0f2fe',rose:'#ffe4e6',violet:'#ede9fe',slate:'#f1f5f9'
+};
 
-function lastPlayed(){
-  try{ return JSON.parse(localStorage.getItem('ain-last')||'{}'); }catch(e){ return {}; }
+const BORDER_COLORS = {
+  green:'#86efac',purple:'#d8b4fe',blue:'#93c5fd',pink:'#f9a8d4',
+  orange:'#fdba74',sky:'#7dd3fc',rose:'#fda4af',violet:'#c4b5fd',slate:'#cbd5e1'
+};
+
+let allGames = [];
+let currentCategory = 'all';
+let isEditMode = false;
+
+/* localStorage 관리 */
+function getFavs() {
+  try { return new Set(JSON.parse(localStorage.getItem('ain-favs') || '[]')); } catch(e) { return new Set(); }
 }
-function markPlayed(id){
-  try{ const m=lastPlayed(); m[id]=Date.now(); localStorage.setItem('ain-last',JSON.stringify(m)); }catch(e){}
+function saveFavs(favSet) {
+  try { localStorage.setItem('ain-favs', JSON.stringify([...favSet])); } catch(e) {}
+}
+function getCustomOrder() {
+  try { return JSON.parse(localStorage.getItem('ain-custom-order') || 'null'); } catch(e) { return null; }
+}
+function saveCustomOrder(orderArr) {
+  try { localStorage.setItem('ain-custom-order', JSON.stringify(orderArr)); } catch(e) {}
+}
+function getLastPlayed() {
+  try { return JSON.parse(localStorage.getItem('ain-last') || '{}'); } catch(e) { return {}; }
+}
+function markPlayed(id) {
+  try {
+    const m = getLastPlayed();
+    m[id] = Date.now();
+    localStorage.setItem('ain-last', JSON.stringify(m));
+  } catch(e) {}
 }
 
-function render(list){
-  const grid=document.getElementById('grid');
-  grid.innerHTML='';
-  const played=lastPlayed();
-  const newest=Object.entries(played).sort((a,b)=>b[1]-a[1])[0];
+/* 찜 토글 */
+function toggleFav(id, e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const favs = getFavs();
+  if (favs.has(id)) favs.delete(id);
+  else favs.add(id);
+  saveFavs(favs);
+  render();
+}
 
-  list.forEach(g=>{
-    const a=document.createElement('a');
-    a.className='card';
-    a.href=g.file;
-    a.style.setProperty('--accent','var(--'+(g.color||'slate')+')');
-    a.style.setProperty('--soft',SOFT[g.color]||SOFT.slate);
-    a.onclick=()=>markPlayed(g.id);
-    a.innerHTML=`
-      ${newest&&newest[0]===g.id?'<span class="recent">방금 했어요</span>':''}
-      <div class="emoji">${g.emoji||'🎮'}</div>
-      <h2>${g.title}</h2>
-      <p>${g.desc||''}</p>
-      ${g.skill?`<span class="skill">${g.skill}</span>`:''}`;
-    grid.appendChild(a);
+/* 순서 이동: 맨 앞으로 / 앞으로 한 칸 */
+function moveToTop(id, e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const idx = allGames.findIndex(g => g.id === id);
+  if (idx <= 0) return;
+  const item = allGames.splice(idx, 1)[0];
+  allGames.unshift(item);
+  saveCustomOrder(allGames.map(g => g.id));
+  render();
+}
+
+function moveForward(id, e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const idx = allGames.findIndex(g => g.id === id);
+  if (idx <= 0) return;
+  const temp = allGames[idx - 1];
+  allGames[idx - 1] = allGames[idx];
+  allGames[idx] = temp;
+  saveCustomOrder(allGames.map(g => g.id));
+  render();
+}
+
+/* 정렬 및 렌더링 */
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  grid.classList.toggle('edit-mode', isEditMode);
+
+  const favs = getFavs();
+  const played = getLastPlayed();
+  const newestId = Object.entries(played).sort((a,b)=>b[1]-a[1])[0]?.[0];
+
+  // 1. 카테고리 필터링
+  let displayList = allGames.filter(g => {
+    if (currentCategory === 'all') return true;
+    return g.category === currentCategory;
   });
-  document.getElementById('count').textContent=`게임 ${list.length}개가 기다리고 있어요 🎈`;
+
+  // 2. 찜 우선 정렬이 켜져 있는 경우(기본)
+  const isFavTopActive = document.getElementById('fav-sort-btn').classList.contains('active');
+  if (isFavTopActive) {
+    displayList = [...displayList].sort((a, b) => {
+      const aFav = favs.has(a.id) ? 1 : 0;
+      const bFav = favs.has(b.id) ? 1 : 0;
+      return bFav - aFav;
+    });
+  }
+
+  // 3. 카드 생성
+  displayList.forEach((g, idx) => {
+    const isFav = favs.has(g.id);
+    const card = document.createElement('a');
+    card.className = 'card';
+    card.href = g.file;
+    card.style.setProperty('--accent', 'var(--' + (g.color || 'slate') + ')');
+    card.style.setProperty('--card-border', BORDER_COLORS[g.color] || '#e2e8f0');
+    card.style.setProperty('--soft', SOFT[g.color] || SOFT.slate);
+
+    card.onclick = (e) => {
+      if (isEditMode) {
+        e.preventDefault();
+        return;
+      }
+      markPlayed(g.id);
+    };
+
+    card.innerHTML = `
+      ${newestId === g.id ? '<span class="recent-badge">방금 했어요 🎈</span>' : ''}
+      <button class="fav-btn ${isFav ? 'is-fav' : ''}" title="${isFav ? '즐겨찾기 해제' : '즐겨찾기에 추가'}" onclick="toggleFav('${g.id}', event)">
+        ${isFav ? '⭐' : '☆'}
+      </button>
+      <div class="emoji-box">${g.emoji || '🎮'}</div>
+      <h2>${g.title}</h2>
+      <p>${g.desc || ''}</p>
+      ${g.skill ? `<span class="skill-tag">${g.skill}</span>` : ''}
+      <div class="reorder-bar">
+        <button class="move-btn top-btn" onclick="moveToTop('${g.id}', event)">맨 앞으로 🚀</button>
+        ${idx > 0 ? `<button class="move-btn" onclick="moveForward('${g.id}', event)">◀ 한 칸 앞으로</button>` : ''}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('count-pill').textContent = `게임 ${displayList.length}개가 기다리고 있어요 🎈`;
+  document.getElementById('reset-order-btn').style.display = getCustomOrder() ? 'inline-flex' : 'none';
 }
 
-fetch('games.json?t='+Date.now())
-  .then(r=>{ if(!r.ok) throw new Error('no json'); return r.json(); })
-  .then(d=>render(d.games||FALLBACK.games))
-  .catch(()=>render(FALLBACK.games));
+/* 카테고리 탭 클릭 이벤트 */
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = btn.dataset.cat;
+    render();
+  };
+});
+
+/* 찜한 게임 먼저 정렬 토글 */
+const favSortBtn = document.getElementById('fav-sort-btn');
+favSortBtn.classList.add('active'); // 기본 ON
+favSortBtn.onclick = () => {
+  favSortBtn.classList.toggle('active');
+  render();
+};
+
+/* 순서 편집 모드 토글 */
+const editModeBtn = document.getElementById('edit-mode-btn');
+editModeBtn.onclick = () => {
+  isEditMode = !isEditMode;
+  editModeBtn.classList.toggle('active', isEditMode);
+  editModeBtn.textContent = isEditMode ? '✅ 순서 변경 완료' : '⚙️ 순서 바꾸기';
+  render();
+};
+
+/* 기본 순서로 초기화 */
+document.getElementById('reset-order-btn').onclick = () => {
+  if (confirm('게임을 처음 기본 순서로 되돌릴까요?')) {
+    localStorage.removeItem('ain-custom-order');
+    initGames(originalGames);
+  }
+};
+
+let originalGames = [];
+
+/* 초기 데이터 로드 및 커스텀 순서 적용 */
+function initGames(list) {
+  originalGames = [...list];
+  const customOrder = getCustomOrder();
+  if (customOrder && Array.isArray(customOrder)) {
+    const map = new Map(list.map(g => [g.id, g]));
+    const sorted = [];
+    customOrder.forEach(id => {
+      if (map.has(id)) {
+        sorted.push(map.get(id));
+        map.delete(id);
+      }
+    });
+    // 남은 게임들 뒤에 추가
+    map.forEach(g => sorted.push(g));
+    allGames = sorted;
+  } else {
+    allGames = [...list];
+  }
+  render();
+}
+
+fetch('games.json?t=' + Date.now())
+  .then(r => { if (!r.ok) throw new Error('no json'); return r.json(); })
+  .then(d => initGames(d.games || FALLBACK.games))
+  .catch(() => initGames(FALLBACK.games));
 </script>
 </body>
 </html>
