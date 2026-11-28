@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>짤랑짤랑 편의점 · 아인이의 놀이터</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EFF6FF;
+  --panel: #FFFFFF;
+  --primary: #2563EB;
+  --primary-dark: #1D4ED8;
+  --accent: #F59E0B;
+  --accent-dark: #D97706;
+  --success: #10B981;
+  --danger: #EF4444;
+  --text: #1E293B;
+  --muted: #64748B;
+  --line: #CBD5E1;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  font-family: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: radial-gradient(1000px 500px at 10% -10%, #DBEAFE 0%, transparent 60%),
+              radial-gradient(800px 450px at 90% 10%, #FEF3C7 0%, transparent 60%),
+              var(--bg);
+  color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 6px 12px 10px;
+}
+
+/* 홈 버튼 */
+.home-btn {
+  position: fixed; top: 8px; left: 8px; z-index: 50;
+  background: rgba(255, 255, 255, 0.95); color: #475569;
+  padding: 8px 18px; border-radius: 999px; font-size: 15px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 2px solid var(--line); display: flex; align-items: center; gap: 4px;
+}
+.home-btn:active { transform: scale(0.96); }
+
+/* 헤더 */
+.header {
+  width: 100%; max-width: 980px; display: flex;
+  align-items: center; justify-content: space-between;
+  padding-left: 105px; min-height: 46px; flex-shrink: 0;
+}
+h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight: normal; }
+
+/* 단계 탭 */
+.level-tabs {
+  display: flex; gap: 6px; background: #E2E8F0; padding: 4px;
+  border-radius: 14px;
+}
+.lvl-btn {
+  background: transparent; border: none; padding: 6px 12px;
+  border-radius: 10px; font-size: 14px; font-family: inherit;
+  color: #475569; cursor: pointer; white-space: nowrap;
+}
+.lvl-btn.active {
+  background: var(--primary); color: #FFF; font-weight: bold;
+  box-shadow: 0 2px 6px rgba(37,99,235,0.35);
+}
+
+/* 메인 영역: 좌(손님&포스기), 우(지갑&계산바구니) */
+.main-area {
+  width: 100%; max-width: 980px; flex: 1; min-height: 0;
+  display: flex; gap: 14px; align-items: stretch; justify-content: center;
+  padding: 2px 0;
+}
+
+/* 좌측: 편의점 카운터 */
+.counter-pane {
+  flex: 1.1; background: var(--panel); border-radius: 24px;
+  border: 3px solid #BFDBFE; box-shadow: 0 8px 24px rgba(30,58,138,0.08);
+  padding: 14px; display: flex; flex-direction: column;
+  justify-content: space-between; align-items: center; position: relative;
+}
+
+.customer-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; width: 100%;
+}
+.customer-avatar {
+  font-size: clamp(48px, 7vh, 64px);
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  animation: bounce 1.8s infinite alternate ease-in-out;
+}
+@keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-6px); } }
+
+.speech {
+  background: #EFF6FF; border: 2px solid #93C5FD; border-radius: 18px;
+  padding: 8px 14px; font-size: clamp(14px, 2.1vh, 17px); color: #1E40AF;
+  max-width: 300px; line-height: 1.4; word-break: keep-all; position: relative;
+}
+
+/* 상품 디스플레이 */
+.item-showcase {
+  background: #F8FAFC; border: 2px dashed #CBD5E1; border-radius: 20px;
+  width: 100%; padding: 12px; display: flex; align-items: center;
+  justify-content: center; gap: 16px; margin: 6px 0;
+}
+.item-img { font-size: clamp(52px, 8vh, 72px); }
+.item-details { display: flex; flex-direction: column; gap: 4px; }
+.item-name { font-size: clamp(18px, 2.8vh, 23px); color: var(--text); }
+.item-price {
+  font-size: clamp(22px, 3.4vh, 28px); color: #DC2626; font-weight: bold;
+}
+
+/* 포스기 화면 */
+.pos-screen {
+  width: 100%; background: #0F172A; border-radius: 16px;
+  padding: 10px 16px; color: #38BDF8; font-family: monospace;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: clamp(16px, 2.4vh, 20px); border: 2px solid #334155;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+}
+.pos-label { color: #94A3B8; font-family: 'Jua', sans-serif; font-size: 15px; }
+.pos-amount { font-weight: bold; color: #4ADE80; }
+
+/* 우측: 계산대 및 돈통 */
+.cash-pane {
+  flex: 1.2; background: var(--panel); border-radius: 24px;
+  border: 3px solid #FED7AA; box-shadow: 0 8px 24px rgba(249,115,22,0.08);
+  padding: 12px 14px; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 8px;
+}
+
+/* 계산 바구니 (내가 올린 돈) */
+.tray-box {
+  background: #FFFBEB; border: 3px solid #FDE68A; border-radius: 18px;
+  padding: 10px 12px; flex: 1; display: flex; flex-direction: column;
+  justify-content: space-between; min-height: 120px;
+}
+.tray-header {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; color: #92400E; margin-bottom: 4px;
+}
+.tray-sum { font-size: 20px; font-weight: bold; color: #B45309; }
+
+.tray-coins {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  min-height: 48px; max-height: 100px; overflow-y: auto; padding: 4px 0;
+}
+.tray-coin-badge {
+  background: #FFF; border: 2px solid #F59E0B; border-radius: 999px;
+  padding: 4px 10px; font-size: 14px; font-weight: bold; color: #B45309;
+  cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  display: flex; align-items: center; gap: 4px; animation: popIn 0.2s ease;
+}
+@keyframes popIn { 0%{transform:scale(0.5)} 100%{transform:scale(1)} }
+
+/* 지갑 / 동전 선택대 */
+.wallet-box {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+}
+.money-btn {
+  background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 16px;
+  padding: 8px 4px; cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  transition: transform 0.08s; box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+  font-family: inherit;
+}
+.money-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.1); }
+
+.m-icon { font-size: clamp(26px, 4vh, 34px); line-height: 1; }
+.m-label { font-size: clamp(14px, 2vh, 17px); font-weight: bold; }
+
+/* 100원, 500원, 1000원, 5000원 스타일 */
+.m-100 { border-color: #CBD5E1; color: #475569; }
+.m-500 { border-color: #94A3B8; color: #334155; }
+.m-1000 { border-color: #93C5FD; color: #1D4ED8; background: #EFF6FF; }
+.m-5000 { border-color: #FCA5A5; color: #B91C1C; background: #FEF2F2; }
+
+/* 하단 버튼 바 */
+.action-bar { display: flex; gap: 8px; }
+.submit-btn {
+  flex: 2; background: var(--success); color: #FFF; border: none;
+  border-radius: 16px; padding: 12px; font-size: clamp(16px, 2.5vh, 20px);
+  font-family: inherit; font-weight: bold; cursor: pointer;
+  box-shadow: 0 4px 0 #059669; transition: transform 0.08s;
+}
+.submit-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #059669; }
+
+.clear-btn {
+  flex: 1; background: #F1F5F9; color: #475569; border: 2px solid var(--line);
+  border-radius: 16px; padding: 12px; font-size: 15px; font-family: inherit;
+  cursor: pointer; box-shadow: 0 3px 0 #CBD5E1;
+}
+.clear-btn:active { transform: translateY(2px); box-shadow: none; }
+
+/* 모달 */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+  z-index: 100; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-overlay.show { display: flex; }
+.modal-card {
+  background: #FFF; border-radius: 26px; padding: 26px 20px;
+  text-align: center; max-width: 400px; width: 100%; border: 5px solid var(--primary);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25); animation: popIn 0.3s ease;
+}
+.modal-card .em { font-size: 60px; margin-bottom: 6px; }
+.modal-card h2 { margin: 6px 0 10px; font-size: 26px; color: var(--primary-dark); }
+.modal-card p { margin: 0 0 18px; font-size: 16px; color: #475569; line-height: 1.5; }
+.modal-btn {
+  width: 100%; background: var(--primary); color: #FFF; border: none;
+  border-radius: 16px; padding: 14px; font-size: 20px; font-family: inherit;
+  cursor: pointer; box-shadow: 0 5px 0 var(--primary-dark);
+}
+.modal-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-dark); }
+
+@media (max-width: 720px) {
+  .header { padding-left: 95px; }
+  .main-area { flex-direction: column; gap: 8px; }
+  .counter-pane, .cash-pane { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<a class="home-btn" href="../index.html">🏠 놀이터로</a>
+
+<header class="header">
+  <h1>🏪 짤랑짤랑 편의점</h1>
+  <nav class="level-tabs" id="level-bar">
+    <button class="lvl-btn active" data-lvl="1">1단계 (100원 동전)</button>
+    <button class="lvl-btn" data-lvl="2">2단계 (500원 섞기)</button>
+    <button class="lvl-btn" data-lvl="3">3단계 (1000원 지폐)</button>
+    <button class="lvl-btn" data-lvl="4">4단계 (거스름돈 주기)</button>
+  </nav>
+</header>
+
+<main class="main-area">
+  <!-- 좌측: 손님과 계산대 -->
+  <section class="counter-pane">
+    <div class="customer-row">
+      <div class="customer-avatar" id="c-avatar">🦖</div>
+      <div class="speech" id="c-speech">사장님, 맛있는 거 사러 왔어요!</div>
+    </div>
+
+    <div class="item-showcase">
+      <div class="item-img" id="i-img">🥛</div>
+      <div class="item-details">
+        <span class="item-name" id="i-name">신선한 우유</span>
+        <span class="item-price" id="i-price">700원</span>
+      </div>
+    </div>
+
+    <div class="pos-screen">
+      <span class="pos-label" id="pos-title">받을 돈</span>
+      <span class="pos-amount" id="pos-amount">700원</span>
+    </div>
+  </section>
+
+  <!-- 우측: 계산 바구니 및 지갑 -->
+  <aside class="cash-pane">
+    <div class="tray-box">
+      <div class="tray-header">
+        <span id="tray-title">바구니에 올린 돈 (누르면 빼요)</span>
+        <span class="tray-sum" id="tray-total">0원</span>
+      </div>
+      <div class="tray-coins" id="tray-list"></div>
+    </div>
+
+    <div class="wallet-box" id="wallet">
+      <button class="money-btn m-100" data-val="100">
+        <span class="m-icon">🪙</span>
+        <span class="m-label">100원</span>
+      </button>
+      <button class="money-btn m-500" data-val="500">
+        <span class="m-icon">🪙</span>
+        <span class="m-label">500원</span>
+      </button>
+      <button class="money-btn m-1000" data-val="1000">
+        <span class="m-icon">💵</span>
+        <span class="m-label">1,000원</span>
+      </button>
+      <button class="money-btn m-5000" data-val="5000">
+        <span class="m-icon">💴</span>
+        <span class="m-label">5,000원</span>
+      </button>
+    </div>
+
+    <div class="action-bar">
+      <button class="clear-btn" id="clear-btn">비우기 🔄</button>
+      <button class="submit-btn" id="submit-btn">계산 완료! 🔔</button>
+    </div>
+  </aside>
+</main>
+
+<div class="modal-overlay" id="win-modal">
+  <div class="modal-card">
+    <div class="em">🎉🧾🎉</div>
+    <h2>계산 완료! 딩동댕!</h2>
+    <p id="win-desc">정확하게 돈을 맞췄어요!<br>손님이 기분 좋게 돌아갔어요.</p>
+    <button class="modal-btn" id="next-btn">다음 손님 맞이하기 🚀</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const CUSTOMERS = ['🦖 티라노', '🦕 브라키오', '🐰 토끼', '🐻 곰돌이', '🐱 야옹이', '🐶 멍멍이', '🐼 판다'];
+
+const ITEMS = [
+  { name: '달콤 사탕', img: '🍭', base: 200 },
+  { name: '신선한 우유', img: '🥛', base: 700 },
+  { name: '초코 과자', img: '🍪', base: 900 },
+  { name: '바나나 우유', img: '🍌', base: 1200 },
+  { name: '딸기 도넛', img: '🍩', base: 1500 },
+  { name: '시원한 주스', img: '🧃', base: 1800 },
+  { name: '삼각김밥', img: '🍙', base: 1400 },
+  { name: '초코 아이스크림', img: '🍦', base: 1000 },
+  { name: '딸기 컵케이크', img: '🧁', base: 2500 },
+  { name: '공룡 장난감', img: '🦖', base: 3500 }
+];
+
+let currentLevel = 1;
+let currentItem = null;
+let currentCustomer = '';
+let targetAmount = 0; // 내야 할 돈 또는 거슬러줘야 할 돈
+let givenMoney = 0; // 4단계에서 손님이 낸 돈
+let userCoins = []; // [100, 500, ...]
+
+/* 사운드 */
+let audioCtx = null;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const beep = (f, d, dt=0, w='sine', v=0.12) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = w;
+      osc.frequency.setValueAtTime(f, t + dt);
+      gain.gain.setValueAtTime(v, t + dt);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dt + d);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t + dt);
+      osc.stop(t + dt + d);
+    };
+
+    if (type === 'beep') {
+      beep(1200, 0.08, 0, 'sine', 0.15); // 바코드 삐빅 소리
+    } else if (type === 'coin') {
+      beep(880, 0.06, 0, 'triangle', 0.12);
+      beep(1320, 0.1, 0.04, 'sine', 0.1);
+    } else if (type === 'drop') {
+      beep(400, 0.06, 0, 'sine', 0.08);
+    } else if (type === 'wrong') {
+      beep(250, 0.18, 0, 'sawtooth', 0.1);
+      beep(200, 0.25, 0.1, 'sawtooth', 0.1);
+    } else if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, 0.2, i * 0.09, 'triangle', 0.15));
+    }
+  } catch(e) {}
+}
+
+function startRound() {
+  userCoins = [];
+  renderTray();
+
+  const cIdx = Math.floor(Math.random() * CUSTOMERS.length);
+  currentCustomer = CUSTOMERS[cIdx];
+  const [cEmoji, cName] = currentCustomer.split(' ');
+  document.getElementById('c-avatar').textContent = cEmoji;
+
+  // 레벨별 가격 및 문제 출제
+  if (currentLevel === 1) {
+    // 100원 단위 (100~500원)
+    const p = (Math.floor(Math.random() * 5) + 1) * 100;
+    currentItem = { name: '달콤 사탕', img: '🍭', price: p };
+    targetAmount = p;
+    document.getElementById('c-speech').textContent = `${currentItem.name} 하나 주세요! 얼마예요?`;
+    document.getElementById('pos-title').textContent = '받을 돈';
+  } else if (currentLevel === 2) {
+    // 500원 섞기 (300~1000원)
+    const p = (Math.floor(Math.random() * 8) + 3) * 100;
+    const it = ITEMS[Math.floor(Math.random() * 4)];
+    currentItem = { ...it, price: p };
+    targetAmount = p;
+    document.getElementById('c-speech').textContent = `${currentItem.name} 살게요! 딱 맞게 계산해 주세요.`;
+    document.getElementById('pos-title').textContent = '받을 돈';
+  } else if (currentLevel === 3) {
+    // 1000원 지폐 활용 (1100~3500원)
+    const p = (Math.floor(Math.random() * 25) + 11) * 100;
+    const it = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+    currentItem = { ...it, price: p };
+    targetAmount = p;
+    document.getElementById('c-speech').textContent = `${currentItem.name} 계산해 주세요!`;
+    document.getElementById('pos-title').textContent = '받을 돈';
+  } else if (currentLevel === 4) {
+    // 거스름돈 주기!
+    const p = (Math.floor(Math.random() * 15) + 5) * 100; // 500~1900원
+    const it = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+    currentItem = { ...it, price: p };
+
+    // 손님이 낼 돈 (물건값보다 큰 1000, 2000, 3000원)
+    givenMoney = Math.ceil(p / 1000) * 1000;
+    if (givenMoney === p) givenMoney += 1000;
+    targetAmount = givenMoney - p;
+
+    document.getElementById('c-speech').textContent = `여기 ${givenMoney.toLocaleString()}원 있어요! 거스름돈 ${targetAmount.toLocaleString()}원 주세요.`;
+    document.getElementById('pos-title').textContent = '거슬러 줄 돈';
+  }
+
+  document.getElementById('i-img').textContent = currentItem.img;
+  document.getElementById('i-name').textContent = currentItem.name;
+  document.getElementById('i-price').textContent = `${currentItem.price.toLocaleString()}원`;
+  document.getElementById('pos-amount').textContent = `${targetAmount.toLocaleString()}원`;
+
+  playSound('beep');
+}
+
+function addCoin(val) {
+  playSound('coin');
+  userCoins.push(val);
+  renderTray();
+}
+
+function removeCoin(idx) {
+  playSound('drop');
+  userCoins.splice(idx, 1);
+  renderTray();
+}
+
+function renderTray() {
+  const list = document.getElementById('tray-list');
+  list.innerHTML = '';
+  const total = userCoins.reduce((a, b) => a + b, 0);
+
+  userCoins.forEach((val, idx) => {
+    const badge = document.createElement('div');
+    badge.className = 'tray-coin-badge';
+    badge.innerHTML = `${val >= 1000 ? '💵' : '🪙'} ${val.toLocaleString()}원 ×`;
+    badge.title = '누르면 바구니에서 빼요';
+    badge.onclick = () => removeCoin(idx);
+    list.appendChild(badge);
+  });
+
+  document.getElementById('tray-total').textContent = `${total.toLocaleString()}원`;
+
+  if (total === targetAmount && targetAmount > 0) {
+    document.getElementById('tray-total').style.color = '#10B981';
+  } else if (total > targetAmount) {
+    document.getElementById('tray-total').style.color = '#EF4444';
+  } else {
+    document.getElementById('tray-total').style.color = '#B45309';
+  }
+}
+
+function checkSubmit() {
+  const total = userCoins.reduce((a, b) => a + b, 0);
+  if (total === targetAmount) {
+    playSound('win');
+    const desc = currentLevel === 4
+      ? `손님에게 거스름돈 ${targetAmount.toLocaleString()}원을 딱 맞게 드렸어요! 최고예요!`
+      : `물건값 ${targetAmount.toLocaleString()}원을 정확하게 계산했어요! 칭찬해요!`;
+    document.getElementById('win-desc').textContent = desc;
+    document.getElementById('win-modal').classList.add('show');
+  } else if (total < targetAmount) {
+    playSound('wrong');
+    const diff = targetAmount - total;
+    alert(`돈이 조금 모자라요! ${diff.toLocaleString()}원 더 넣어볼까요?`);
+  } else {
+    playSound('wrong');
+    const diff = total - targetAmount;
+    alert(`돈이 조금 많아요! ${diff.toLocaleString()}원 빼볼까요?`);
+  }
+}
+
+// 이벤트 리스너
+document.querySelectorAll('#level-bar .lvl-btn').forEach(b => {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('#level-bar .lvl-btn').forEach(btn => btn.classList.remove('active'));
+    b.classList.add('active');
+    currentLevel = parseInt(b.dataset.lvl, 10);
+    startRound();
+  });
+});
+
+document.querySelectorAll('#wallet .money-btn').forEach(b => {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    addCoin(parseInt(b.dataset.val, 10));
+  });
+});
+
+document.getElementById('clear-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  playSound('drop');
+  userCoins = [];
+  renderTray();
+});
+
+document.getElementById('submit-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  checkSubmit();
+});
+
+document.getElementById('next-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  document.getElementById('win-modal').classList.remove('show');
+  startRound();
+});
+
+// 시작
+startRound();
+</script>
+</body>
+</html>

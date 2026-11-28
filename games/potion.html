@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>마법 물약 실험실 · 아인이의 놀이터</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF5FF;
+  --panel: #FFFFFF;
+  --primary: #9333EA;
+  --primary-dark: #7E22CE;
+  --text: #1E293B;
+  --muted: #64748B;
+  --line: #E2E8F0;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  font-family: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: radial-gradient(1000px 500px at 15% -10%, #F3E8FF 0%, transparent 60%),
+              radial-gradient(800px 450px at 85% 10%, #E0E7FF 0%, transparent 60%),
+              var(--bg);
+  color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 6px 12px 10px;
+}
+
+/* 홈 버튼 */
+.home-btn {
+  position: fixed; top: 8px; left: 8px; z-index: 50;
+  background: rgba(255, 255, 255, 0.95); color: #475569;
+  padding: 8px 18px; border-radius: 999px; font-size: 15px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 2px solid var(--line); display: flex; align-items: center; gap: 4px;
+}
+.home-btn:active { transform: scale(0.96); }
+
+/* 헤더 */
+.header {
+  width: 100%; max-width: 980px; display: flex;
+  align-items: center; justify-content: space-between;
+  padding-left: 105px; min-height: 46px; flex-shrink: 0;
+}
+h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #6B21A8; font-weight: normal; }
+
+/* 단계 탭 */
+.level-tabs {
+  display: flex; gap: 6px; background: #E2E8F0; padding: 4px;
+  border-radius: 14px;
+}
+.lvl-btn {
+  background: transparent; border: none; padding: 6px 12px;
+  border-radius: 10px; font-size: 14px; font-family: inherit;
+  color: #475569; cursor: pointer; white-space: nowrap;
+}
+.lvl-btn.active {
+  background: var(--primary); color: #FFF; font-weight: bold;
+  box-shadow: 0 2px 6px rgba(147,51,234,0.35);
+}
+
+/* 메인 영역 */
+.main-area {
+  width: 100%; max-width: 980px; flex: 1; min-height: 0;
+  display: flex; gap: 14px; align-items: stretch; justify-content: center;
+  padding: 2px 0;
+}
+
+/* 좌측: 마법 비커 및 목표 */
+.flask-pane {
+  flex: 1.1; background: var(--panel); border-radius: 24px;
+  border: 3px solid #D8B4FE; box-shadow: 0 8px 24px rgba(147,51,234,0.08);
+  padding: 12px 16px; display: flex; flex-direction: column;
+  justify-content: space-between; align-items: center; position: relative;
+}
+
+/* 목표 물약 카드 */
+.target-card {
+  width: 100%; background: #FAF5FF; border: 2px dashed #C084FC;
+  border-radius: 18px; padding: 8px 14px; display: flex;
+  align-items: center; justify-content: space-between;
+}
+.target-info { display: flex; align-items: center; gap: 10px; }
+.target-color-circle {
+  width: 42px; height: 42px; border-radius: 999px;
+  border: 3px solid #FFF; box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+.target-text { font-size: clamp(16px, 2.4vh, 20px); font-weight: bold; color: #6B21A8; }
+.target-hint { font-size: 13px; color: #9333EA; }
+
+/* 중앙 마법 비커 */
+.beaker-wrap {
+  position: relative; width: 170px; height: 180px;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+
+/* 유리 비커 프레임 */
+.beaker-glass {
+  width: 150px; height: 170px; background: rgba(255,255,255,0.3);
+  border: 4px solid #A855F7; border-top: none;
+  border-radius: 0 0 45px 45px; position: relative; overflow: hidden;
+  box-shadow: 0 8px 20px rgba(168,85,247,0.15), inset 0 0 15px rgba(255,255,255,0.6);
+}
+
+/* 눈금선 */
+.beaker-lines {
+  position: absolute; right: 10px; top: 20px; bottom: 20px;
+  width: 12px; display: flex; flex-direction: column; justify-content: space-between;
+  border-right: 2px solid rgba(168,85,247,0.4);
+}
+.beaker-line { width: 8px; height: 2px; background: rgba(168,85,247,0.4); align-self: flex-end; }
+
+/* 비커 안 액체 */
+.beaker-liquid {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 0%; background: #E2E8F0; transition: height 0.3s ease, background 0.4s ease;
+  border-radius: 0 0 40px 40px;
+}
+.liquid-surface {
+  position: absolute; top: -6px; left: 0; right: 0; height: 12px;
+  background: rgba(255,255,255,0.35); border-radius: 50%;
+}
+
+/* 방울 떨어지는 애니메이션 */
+.falling-drop {
+  position: absolute; top: 0; width: 16px; height: 20px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: fallDrop 0.35s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+  z-index: 20;
+}
+@keyframes fallDrop {
+  0% { transform: translateY(-30px) scale(0.8); opacity: 1; }
+  100% { transform: translateY(110px) scale(1.2); opacity: 0; }
+}
+
+/* 방울 수 표시 */
+.drops-summary {
+  font-size: 14px; color: #64748B; background: #F8FAFC;
+  padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line);
+}
+
+/* 우측: 색깔 스포이트 및 마법 도구 */
+.tools-pane {
+  flex: 1.1; background: var(--panel); border-radius: 24px;
+  border: 3px solid #E9D5FF; box-shadow: 0 8px 24px rgba(147,51,234,0.06);
+  padding: 12px 14px; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 8px;
+}
+.tools-title {
+  font-size: 15px; color: #7E22CE; font-weight: bold; text-align: center;
+}
+
+.dropper-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+}
+.dropper-btn {
+  background: #FFF; border: 3px solid var(--d-border, #CBD5E1);
+  border-radius: 18px; padding: 12px 8px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; box-shadow: 0 4px 0 var(--d-shadow, #94A3B8);
+  transition: transform 0.08s ease; font-family: inherit;
+}
+.dropper-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--d-shadow); }
+
+.d-icon { font-size: clamp(30px, 4.5vh, 40px); }
+.d-name { font-size: clamp(16px, 2.4vh, 20px); font-weight: bold; }
+.d-count { font-size: 13px; color: #64748B; }
+
+/* 각 색깔별 스타일 */
+.d-red { --d-border: #F87171; --d-shadow: #DC2626; color: #DC2626; background: #FEF2F2; }
+.d-yellow { --d-border: #FCD34D; --d-shadow: #D97706; color: #B45309; background: #FFFBEB; }
+.d-blue { --d-border: #60A5FA; --d-shadow: #2563EB; color: #2563EB; background: #EFF6FF; }
+.d-white { --d-border: #CBD5E1; --d-shadow: #94A3B8; color: #475569; background: #F8FAFC; }
+
+.action-row { display: flex; gap: 8px; }
+.mix-submit-btn {
+  flex: 2; background: var(--primary); color: #FFF; border: none;
+  border-radius: 16px; padding: 12px; font-size: clamp(16px, 2.5vh, 20px);
+  font-family: inherit; font-weight: bold; cursor: pointer;
+  box-shadow: 0 4px 0 var(--primary-dark); transition: transform 0.08s;
+}
+.mix-submit-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-dark); }
+
+.wash-btn {
+  flex: 1; background: #F1F5F9; color: #475569; border: 2px solid var(--line);
+  border-radius: 16px; padding: 12px; font-size: 15px; font-family: inherit;
+  cursor: pointer; box-shadow: 0 3px 0 #CBD5E1;
+}
+.wash-btn:active { transform: translateY(2px); box-shadow: none; }
+
+/* 모달 */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+  z-index: 100; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-overlay.show { display: flex; }
+.modal-card {
+  background: #FFF; border-radius: 26px; padding: 26px 22px;
+  text-align: center; max-width: 420px; width: 100%; border: 5px solid var(--primary);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25); animation: popModal 0.3s ease;
+}
+@keyframes popModal { 0%{transform:scale(0.85)} 100%{transform:scale(1)} }
+.modal-card .em { font-size: 64px; margin-bottom: 6px; }
+.modal-card h2 { margin: 6px 0 10px; font-size: 26px; color: var(--primary-dark); }
+.modal-card p { margin: 0 0 16px; font-size: 17px; color: #475569; line-height: 1.5; }
+.modal-btn {
+  width: 100%; background: var(--primary); color: #FFF; border: none;
+  border-radius: 16px; padding: 14px; font-size: 20px; font-family: inherit;
+  cursor: pointer; box-shadow: 0 5px 0 var(--primary-dark);
+}
+.modal-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-dark); }
+
+@media (max-width: 720px) {
+  .header { padding-left: 95px; }
+  .main-area { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<a class="home-btn" href="../index.html">🏠 놀이터로</a>
+
+<header class="header">
+  <h1>🧪 마법 물약 실험실</h1>
+  <nav class="level-tabs" id="level-bar">
+    <button class="lvl-btn active" data-lvl="1">1단계 (2차색 혼합)</button>
+    <button class="lvl-btn" data-lvl="2">2단계 (밝은 파스텔색)</button>
+    <button class="lvl-btn" data-lvl="3">3단계 (비율 맞추기)</button>
+  </nav>
+</header>
+
+<main class="main-area">
+  <section class="flask-pane">
+    <div class="target-card">
+      <div class="target-info">
+        <div class="target-color-circle" id="target-circle"></div>
+        <div>
+          <div class="target-text" id="target-name">주황색 물약 🍊</div>
+          <div class="target-hint" id="target-hint">빨강과 노랑을 섞어봐요!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="beaker-wrap" id="beaker-wrap">
+      <div class="beaker-glass">
+        <div class="beaker-lines">
+          <div class="beaker-line"></div>
+          <div class="beaker-line"></div>
+          <div class="beaker-line"></div>
+          <div class="beaker-line"></div>
+        </div>
+        <div class="beaker-liquid" id="liquid">
+          <div class="liquid-surface"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drops-summary" id="drops-summary">비커가 비어 있어요 (0방울)</div>
+  </section>
+
+  <aside class="tools-pane">
+    <div class="tools-title">👇 스포이트를 눌러 물방울을 떨어뜨려요!</div>
+
+    <div class="dropper-grid">
+      <button class="dropper-btn d-red" data-color="red">
+        <span class="d-icon">🩸</span>
+        <span class="d-name">빨강</span>
+        <span class="d-count" id="count-red">0방울</span>
+      </button>
+      <button class="dropper-btn d-yellow" data-color="yellow">
+        <span class="d-icon">💧</span>
+        <span class="d-name">노랑</span>
+        <span class="d-count" id="count-yellow">0방울</span>
+      </button>
+      <button class="dropper-btn d-blue" data-color="blue">
+        <span class="d-icon">🥣</span>
+        <span class="d-name">파랑</span>
+        <span class="d-count" id="count-blue">0방울</span>
+      </button>
+      <button class="dropper-btn d-white" data-color="white">
+        <span class="d-icon">🥛</span>
+        <span class="d-name">하양</span>
+        <span class="d-count" id="count-white">0방울</span>
+      </button>
+    </div>
+
+    <div class="action-row">
+      <button class="wash-btn" id="wash-btn">비커 씻기 🚿</button>
+      <button class="mix-submit-btn" id="submit-btn">물약 완성하기! ✨</button>
+    </div>
+  </aside>
+</main>
+
+<div class="modal-overlay" id="win-modal">
+  <div class="modal-card">
+    <div class="em">🧙‍♂️✨🔮</div>
+    <h2>마법 물약 완성!</h2>
+    <p id="win-desc">신비로운 색깔의 물약이 완성되었어요!<br>마법사가 무척 고마워해요.</p>
+    <button class="modal-btn" id="next-btn">다음 물약 만들기 🚀</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const RECIPES = {
+  1: [
+    { name: '주황색 물약 🍊', req: { red: 1, yellow: 1 }, colorHex: '#F97316', hint: '빨강 1방울 + 노랑 1방울' },
+    { name: '초록색 물약 🌿', req: { yellow: 1, blue: 1 }, colorHex: '#22C55E', hint: '노랑 1방울 + 파랑 1방울' },
+    { name: '보라색 물약 🍇', req: { red: 1, blue: 1 }, colorHex: '#A855F7', hint: '빨강 1방울 + 파랑 1방울' }
+  ],
+  2: [
+    { name: '분홍색 물약 🌸', req: { red: 1, white: 1 }, colorHex: '#F472B6', hint: '빨강 1방울 + 하양 1방울' },
+    { name: '하늘색 물약 ☁️', req: { blue: 1, white: 1 }, colorHex: '#38BDF8', hint: '파랑 1방울 + 하양 1방울' },
+    { name: '연두색 물약 🍏', req: { yellow: 1, blue: 1, white: 1 }, colorHex: '#86EFAC', hint: '노랑 + 파랑 + 하양' }
+  ],
+  3: [
+    { name: '다홍색 물약 🍓', req: { red: 2, yellow: 1 }, colorHex: '#EF4444', hint: '빨강 2방울 + 노랑 1방울' },
+    { name: '진보라 물약 🔮', req: { red: 1, blue: 2 }, colorHex: '#7E22CE', hint: '빨강 1방울 + 파랑 2방울' },
+    { name: '민트색 물약 🍃', req: { yellow: 1, blue: 2, white: 1 }, colorHex: '#5EEAD4', hint: '노랑 1 + 파랑 2 + 하양 1' }
+  ]
+};
+
+const COLOR_RGB = {
+  red: [239, 68, 68],
+  yellow: [251, 191, 36],
+  blue: [59, 130, 246],
+  white: [255, 255, 255]
+};
+
+let currentLevel = 1;
+let currentRecipe = null;
+let drops = { red: 0, yellow: 0, blue: 0, white: 0 };
+
+/* 사운드 */
+let audioCtx = null;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const beep = (f, d, dt=0, w='sine', v=0.12) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = w;
+      osc.frequency.setValueAtTime(f, t + dt);
+      gain.gain.setValueAtTime(v, t + dt);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dt + d);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t + dt);
+      osc.stop(t + dt + d);
+    };
+
+    if (type === 'drop') {
+      beep(700, 0.05, 0, 'sine', 0.12);
+      beep(1100, 0.09, 0.03, 'sine', 0.1);
+    } else if (type === 'splash') {
+      beep(400, 0.08, 0, 'triangle', 0.08);
+    } else if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, 0.22, i * 0.1, 'triangle', 0.15));
+    }
+  } catch(e) {}
+}
+
+function startRound() {
+  drops = { red: 0, yellow: 0, blue: 0, white: 0 };
+  const pool = RECIPES[currentLevel];
+  currentRecipe = pool[Math.floor(Math.random() * pool.length)];
+
+  document.getElementById('target-circle').style.background = currentRecipe.colorHex;
+  document.getElementById('target-name').textContent = currentRecipe.name;
+  document.getElementById('target-hint').textContent = currentRecipe.hint;
+
+  updateBeaker();
+}
+
+function addDrop(color) {
+  playSound('drop');
+
+  // 물방울 낙하 시각 효과
+  const wrap = document.getElementById('beaker-wrap');
+  const dropEl = document.createElement('div');
+  dropEl.className = 'falling-drop';
+  const c = COLOR_RGB[color];
+  dropEl.style.background = `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+  wrap.appendChild(dropEl);
+  setTimeout(() => dropEl.remove(), 360);
+
+  drops[color]++;
+  updateBeaker();
+}
+
+function updateBeaker() {
+  const total = drops.red + drops.yellow + drops.blue + drops.white;
+  document.getElementById('count-red').textContent = `${drops.red}방울`;
+  document.getElementById('count-yellow').textContent = `${drops.yellow}방울`;
+  document.getElementById('count-blue').textContent = `${drops.blue}방울`;
+  document.getElementById('count-white').textContent = `${drops.white}방울`;
+
+  const liquid = document.getElementById('liquid');
+  const summary = document.getElementById('drops-summary');
+
+  if (total === 0) {
+    liquid.style.height = '0%';
+    liquid.style.background = '#E2E8F0';
+    summary.textContent = '비커가 비어 있어요 (0방울)';
+    return;
+  }
+
+  // 액체 높이
+  const pct = Math.min(85, total * 18);
+  liquid.style.height = `${pct}%`;
+
+  // 색상 서브트랙티브 / 애디티브 단순 평균 계산
+  let r = 0, g = 0, b = 0;
+  for (const c in drops) {
+    const cnt = drops[c];
+    r += COLOR_RGB[c][0] * cnt;
+    g += COLOR_RGB[c][1] * cnt;
+    b += COLOR_RGB[c][2] * cnt;
+  }
+  r = Math.round(r / total);
+  g = Math.round(g / total);
+  b = Math.round(b / total);
+
+  liquid.style.background = `rgb(${r}, ${g}, ${b})`;
+  summary.textContent = `현재 비커에 ${total}방울이 섞여 있어요!`;
+}
+
+function washBeaker() {
+  playSound('splash');
+  drops = { red: 0, yellow: 0, blue: 0, white: 0 };
+  updateBeaker();
+}
+
+function checkSubmit() {
+  const req = currentRecipe.req;
+  let correct = true;
+
+  for (const c in drops) {
+    const expected = req[c] || 0;
+    if (drops[c] !== expected) {
+      correct = false;
+      break;
+    }
+  }
+
+  if (correct) {
+    playSound('win');
+    document.getElementById('win-desc').textContent = `${currentRecipe.name}을 완벽한 색깔로 만들었어요! 최고예요!`;
+    document.getElementById('win-modal').classList.add('show');
+  } else {
+    alert(`음, 물약 색깔이 조금 달라요! 힌트: ${currentRecipe.hint}`);
+  }
+}
+
+// 이벤트 리스너
+document.querySelectorAll('#level-bar .lvl-btn').forEach(b => {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('#level-bar .lvl-btn').forEach(btn => btn.classList.remove('active'));
+    b.classList.add('active');
+    currentLevel = parseInt(b.dataset.lvl, 10);
+    startRound();
+  });
+});
+
+document.querySelectorAll('.dropper-btn').forEach(b => {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    addDrop(b.dataset.color);
+  });
+});
+
+document.getElementById('wash-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  washBeaker();
+});
+
+document.getElementById('submit-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  checkSubmit();
+});
+
+document.getElementById('next-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  document.getElementById('win-modal').classList.remove('show');
+  startRound();
+});
+
+// 시작
+startRound();
+</script>
+</body>
+</html>

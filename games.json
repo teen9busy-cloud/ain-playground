@@ -121,6 +121,46 @@
       "file": "games/world-flags.html",
       "color": "blue",
       "category": "lang"
+    },
+    {
+      "id": "market",
+      "title": "짤랑짤랑 편의점",
+      "emoji": "🏪",
+      "desc": "동전과 지폐를 짤랑짤랑 내고 거스름돈을 받아요! 신나는 편의점 놀이.",
+      "skill": "화폐 경제 · 실생활 연산",
+      "file": "games/market.html",
+      "color": "orange",
+      "category": "math"
+    },
+    {
+      "id": "sentence",
+      "title": "공룡 문장 기차",
+      "emoji": "🦖",
+      "desc": "낱말 카드를 기차 칸에 순서대로 태워 멋진 문장을 완성해요!",
+      "skill": "국어 문해력 · 어순 감각",
+      "file": "games/sentence.html",
+      "color": "green",
+      "category": "lang"
+    },
+    {
+      "id": "balance",
+      "title": "양팔 저울 쿵덕쿵",
+      "emoji": "⚖️",
+      "desc": "동물과 추를 올려 저울의 수평을 맞춰요! 눈으로 느끼는 무게와 수의 크기.",
+      "skill": "수 크기 비교 · 시각적 균형",
+      "file": "games/balance.html",
+      "color": "sky",
+      "category": "math"
+    },
+    {
+      "id": "potion",
+      "title": "마법 물약 실험실",
+      "emoji": "🧪",
+      "desc": "스포이트로 방울방울 색을 섞어 신비로운 마법 물약을 만들어요!",
+      "skill": "색채 과학 · 3원색 탐구",
+      "file": "games/potion.html",
+      "color": "purple",
+      "category": "puzzle"
     }
   ]
 }
