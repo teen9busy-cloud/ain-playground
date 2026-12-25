@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>공룡 문장 기차 · 아인이의 놀이터</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦖</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/theme.css">
 <style>
 :root {
   --bg: #F0FDF4;
@@ -13,9 +13,6 @@
   --primary: #15803D;
   --primary-dark: #166534;
   --accent: #F59E0B;
-  --accent-dark: #D97706;
-  --blue: #2563EB;
-  --pink: #EC4899;
   --text: #1E293B;
   --muted: #64748B;
   --line: #CBD5E1;
@@ -23,7 +20,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
 html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
 body {
-  font-family: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-family: var(--ain-font, 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif);
   background: radial-gradient(1000px 500px at 15% -10%, #DCFCE7 0%, transparent 60%),
               radial-gradient(800px 450px at 85% 10%, #FEF08A 0%, transparent 60%),
               var(--bg);
@@ -32,7 +29,6 @@ body {
   padding: 6px 12px 10px;
 }
 
-/* 홈 버튼 */
 .home-btn {
   position: fixed; top: 8px; left: 8px; z-index: 50;
   background: rgba(255, 255, 255, 0.95); color: #475569;
@@ -42,15 +38,14 @@ body {
 }
 .home-btn:active { transform: scale(0.96); }
 
-/* 헤더 */
 .header {
   width: 100%; max-width: 980px; display: flex;
-  align-items: center; justify-content: space-between;
-  padding-left: 105px; min-height: 46px; flex-shrink: 0;
+  align-items: center; justify-content: space-between; gap: 8px;
+  padding-left: 105px; min-height: 46px; flex-shrink: 0; flex-wrap: wrap;
 }
+.header-left { display: flex; align-items: center; gap: 8px; }
 h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight: normal; }
 
-/* 단계 탭 */
 .level-tabs {
   display: flex; gap: 6px; background: #E2E8F0; padding: 4px;
   border-radius: 14px;
@@ -65,14 +60,12 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
   box-shadow: 0 2px 6px rgba(21,128,61,0.35);
 }
 
-/* 메인 영역 */
 .main-area {
   width: 100%; max-width: 980px; flex: 1; min-height: 0;
   display: flex; flex-direction: column; justify-content: space-between;
   gap: 10px; padding: 4px 0;
 }
 
-/* 기차 애니메이션 트랙 */
 .train-track-area {
   background: #FFFFFF; border-radius: 24px; border: 3px solid #86EFAC;
   box-shadow: 0 8px 24px rgba(22,101,52,0.08); padding: 14px 18px;
@@ -80,26 +73,33 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
   align-items: center; position: relative; overflow: hidden;
 }
 
-/* 목표 설명 배너 */
 .mission-speech {
   background: #F0FDF4; border: 2px solid #BBF7D0; border-radius: 16px;
   padding: 6px 16px; font-size: clamp(14px, 2.2vh, 18px); color: #166534;
-  text-align: center; word-break: keep-all; width: 100%; max-width: 600px;
+  text-align: center; word-break: keep-all; width: 100%; max-width: 640px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
 }
+.hint-emoji { font-size: 26px; }
 
-/* 기차 본체 */
 .train-row {
   display: flex; align-items: flex-end; justify-content: center;
   gap: 8px; width: 100%; margin: 8px 0;
+  transition: transform 1.15s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.train-row.departing {
+  transform: translateX(-115%);
 }
 .locomotive {
   font-size: clamp(48px, 8vh, 68px); line-height: 1;
   filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
 }
+.train-row.departing .locomotive {
+  animation: chugBounce 0.2s infinite alternate;
+}
+@keyframes chugBounce { 0%{transform:translateY(0)} 100%{transform:translateY(-6px)} }
 
-/* 기차 화물칸 */
 .wagon-slot {
-  flex: 1; max-width: 190px; min-height: 90px;
+  flex: 1; max-width: 210px; min-height: 92px;
   background: #F8FAFC; border: 3px dashed #CBD5E1; border-radius: 18px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 8px 6px; cursor: pointer; transition: all 0.15s ease;
@@ -111,17 +111,13 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
 }
 @keyframes popWagon { 0%{transform:scale(0.85)} 100%{transform:scale(1)} }
 
-.wagon-tag {
-  font-size: 12px; color: #94A3B8; margin-bottom: 4px;
-}
+.wagon-tag { font-size: 12px; color: #94A3B8; margin-bottom: 4px; }
 .wagon-slot.filled .wagon-tag { color: #B45309; }
-
 .wagon-word {
   font-size: clamp(18px, 2.8vh, 24px); font-weight: bold; color: #1E293B;
   text-align: center; word-break: keep-all;
 }
 
-/* 철길 바닥 */
 .railroad {
   width: 100%; height: 10px; background: repeating-linear-gradient(
     90deg, #64748B 0, #64748B 16px, #CBD5E1 16px, #CBD5E1 28px
@@ -129,15 +125,12 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
   border-radius: 999px; margin-top: 2px;
 }
 
-/* 하단 낱말 카드 선택 영역 */
 .cards-pane {
   background: #FFFFFF; border-radius: 22px; border: 3px solid #FED7AA;
   box-shadow: 0 6px 20px rgba(249,115,22,0.06); padding: 14px 16px;
   display: flex; flex-direction: column; gap: 10px;
 }
-.cards-title {
-  font-size: 15px; color: #9A3412; font-weight: bold; text-align: center;
-}
+.cards-title { font-size: 15px; color: #9A3412; font-weight: bold; text-align: center; }
 .cards-pool {
   display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
   align-items: center; min-height: 60px;
@@ -156,10 +149,7 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
   box-shadow: none; color: #94A3B8;
 }
 
-/* 실행 및 비우기 버튼 */
-.action-row {
-  display: flex; gap: 10px; width: 100%; justify-content: center;
-}
+.action-row { display: flex; gap: 10px; width: 100%; justify-content: center; }
 .start-train-btn {
   flex: 2; max-width: 380px; background: #16A34A; color: #FFF; border: none;
   border-radius: 16px; padding: 12px; font-size: clamp(17px, 2.6vh, 22px);
@@ -176,7 +166,6 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
 }
 .reset-train-btn:active { transform: translateY(2px); box-shadow: none; }
 
-/* 성공 모달 */
 .modal-overlay {
   display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
   z-index: 100; align-items: center; justify-content: center; padding: 16px;
@@ -192,7 +181,7 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
 .modal-card .full-sentence {
   background: #FEF3C7; border: 2px dashed #F59E0B; border-radius: 14px;
   padding: 12px; font-size: 22px; font-weight: bold; color: #B45309;
-  margin: 12px 0 16px;
+  margin: 12px 0 16px; word-break: keep-all;
 }
 .modal-btn {
   width: 100%; background: var(--primary); color: #FFF; border: none;
@@ -212,31 +201,34 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
 <a class="home-btn" href="../index.html">🏠 놀이터로</a>
 
 <header class="header">
-  <h1>🦖 공룡 문장 기차</h1>
+  <div class="header-left">
+    <h1>🦖 공룡 문장 기차</h1>
+    <button class="ain-tts-btn" id="tts-btn">🔊 소리 켬</button>
+  </div>
   <nav class="level-tabs" id="level-bar">
     <button class="lvl-btn active" data-lvl="1">1단계 (2칸 문장)</button>
     <button class="lvl-btn" data-lvl="2">2단계 (누가·무엇을·해요)</button>
     <button class="lvl-btn" data-lvl="3">3단계 (누가·어디서·해요)</button>
-    <button class="lvl-btn" data-lvl="4">4단계 (재미있는 상상)</button>
+    <button class="lvl-btn" data-lvl="4">4단계 (신나는 상상)</button>
   </nav>
 </header>
 
 <main class="main-area">
   <section class="train-track-area">
     <div class="mission-speech" id="mission-speech">
-      낱말 카드를 눌러 알맞은 기차 칸에 태워주세요! 🚂
+      <span class="hint-emoji" id="hint-emoji">🦖</span>
+      <span id="mission-text">그림에 어울리는 낱말 카드를 순서대로 태워주세요!</span>
     </div>
 
     <div class="train-row" id="train-row">
-      <div class="locomotive" id="loco-emoji">🚂</div>
-      <!-- 기차 슬롯들은 JS로 동적 생성 -->
+      <div class="locomotive">🚂</div>
     </div>
 
     <div class="railroad"></div>
   </section>
 
   <aside class="cards-pane">
-    <div class="cards-title">👇 낱말 카드를 콕 누르면 기차에 탑승해요!</div>
+    <div class="cards-title">👇 낱말 카드를 콕 누르면 소리가 나고 기차에 탑승해요!</div>
     <div class="cards-pool" id="cards-pool"></div>
 
     <div class="action-row">
@@ -255,39 +247,63 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #166534; font-weight
   </div>
 </div>
 
+<script src="../common/ui.js"></script>
+<script src="../common/tts.js"></script>
+<script src="../common/progress.js"></script>
 <script>
 "use strict";
 
-/* 문제 데이터베이스 (7세 눈높이 맞춤형) */
+/* 32문항(단계별 8문항) 7세 맞춤형 문장 데이터베이스 */
 const DATA_LEVELS = {
   1: [
-    { slots: ['누가', '어떻게 해요'], target: ['아기 공룡이', '춤을 춰요'], distractors: ['책을 읽어요', '달려가요'], actionEm: '🦖💃' },
+    { slots: ['누가', '어떻게 해요'], target: ['아기 공룡이', '춤을 춰요'], distractors: ['책을 읽어요', '잠을 자요'], actionEm: '🦖💃' },
     { slots: ['누가', '어떻게 해요'], target: ['토끼가', '깡충깡충 뛰어요'], distractors: ['헤엄쳐요', '노래해요'], actionEm: '🐰✨' },
-    { slots: ['누가', '어떻게 해요'], target: ['자동차가', '쌩쌩 달려요'], distractors: ['하늘을 날아요', '잠을 자요'], actionEm: '🚗💨' },
-    { slots: ['누가', '어떻게 해요'], target: ['새가', '하늘을 날아요'], distractors: ['쿵쿵 걸어요', '밥을 먹어요'], actionEm: '🦅☁️' }
+    { slots: ['누가', '어떻게 해요'], target: ['자동차가', '쌩쌩 달려요'], distractors: ['하늘을 날아요', '울어요'], actionEm: '🚗💨' },
+    { slots: ['누가', '어떻게 해요'], target: ['새가', '하늘을 날아요'], distractors: ['쿵쿵 걸어요', '밥을 먹어요'], actionEm: '🦅☁️' },
+    { slots: ['누가', '어떻게 해요'], target: ['강아지가', '멍멍 짖어요'], distractors: ['날아가요', '공부해요'], actionEm: '🐶🔊' },
+    { slots: ['누가', '어떻게 해요'], target: ['고양이가', '새근새근 자요'], distractors: ['달려가요', '소리쳐요'], actionEm: '🐱💤' },
+    { slots: ['누가', '어떻게 해요'], target: ['물고기가', '첨벙첨벙 헤엄쳐요'], distractors: ['나무를 타요', '뛰어요'], actionEm: '🐠🌊' },
+    { slots: ['누가', '어떻게 해요'], target: ['코끼리가', '물을 뿌려요'], distractors: ['숨어요', '노래해요'], actionEm: '🐘💦' }
   ],
   2: [
     { slots: ['누가', '무엇을', '어떻게 해요'], target: ['티라노가', '달콤한 바나나를', '맛있게 먹어요'], distractors: ['신발을 신어요', '노래해요'], actionEm: '🦖🍌' },
     { slots: ['누가', '무엇을', '어떻게 해요'], target: ['아인이가', '블록 장난감을', '높이 쌓아요'], distractors: ['하늘을 봐요', '달려요'], actionEm: '👦🧱' },
     { slots: ['누가', '무엇을', '어떻게 해요'], target: ['곰돌이가', '따뜻한 우유를', '꿀꺽꿀꺽 마셔요'], distractors: ['공을 차요', '춤춰요'], actionEm: '🐻🥛' },
-    { slots: ['누가', '무엇을', '어떻게 해요'], target: ['로봇이', '반짝이는 배터리를', '충전해요'], distractors: ['그림을 그려요', '노래해요'], actionEm: '🤖⚡' }
+    { slots: ['누가', '무엇을', '어떻게 해요'], target: ['로봇이', '반짝이는 배터리를', '충전해요'], distractors: ['그림을 그려요', '자요'], actionEm: '🤖⚡' },
+    { slots: ['누가', '무엇을', '어떻게 해요'], target: ['원숭이가', '빨간 사과를', '아삭아삭 먹어요'], distractors: ['차를 타요', '수영해요'], actionEm: '🐵🍎' },
+    { slots: ['누가', '무엇을', '어떻게 해요'], target: ['소방관이', '시원한 물을', '힘차게 뿌려요'], distractors: ['잠을 자요', '노래해요'], actionEm: '🚒💦' },
+    { slots: ['누가', '무엇을', '어떻게 해요'], target: ['아기 사자가', '동그란 축구공을', '뻥 차요'], distractors: ['책을 읽어요', '울어요'], actionEm: '🦁⚽' },
+    { slots: ['누가', '무엇을', '어떻게 해요'], target: ['엄마가', '재미있는 동화책을', '읽어 줘요'], distractors: ['하늘을 날아요', '뛰어요'], actionEm: '👩📖' }
   ],
   3: [
     { slots: ['누가', '어디서', '어떻게 해요'], target: ['프테라가', '높은 하늘에서', '빙글빙글 돌아요'], distractors: ['물속에서', '땅속에서'], actionEm: '🦅🌀' },
-    { slots: ['누가', '어디서', '어떻게 해요'], target: ['물고기가', '파란 바닷속에서', '신나게 헤엄쳐요'], distractors: ['나무 위에서', '달려가요'], actionEm: '🐠🌊' },
-    { slots: ['누가', '어디서', '어떻게 해요'], target: ['다람쥐가', '초록 숲속에서', '도토리를 찾아요'], distractors: ['우주에서', '잠을 자요'], actionEm: '🐿️🌰' }
+    { slots: ['누가', '어디서', '어떻게 해요'], target: ['돌고래가', '파란 바닷속에서', '신나게 헤엄쳐요'], distractors: ['나무 위에서', '달려가요'], actionEm: '🐬🌊' },
+    { slots: ['누가', '어디서', '어떻게 해요'], target: ['다람쥐가', '초록 숲속에서', '도토리를 찾아요'], distractors: ['우주에서', '잠을 자요'], actionEm: '🐿️🌰' },
+    { slots: ['누가', '어디서', '어떻게 해요'], target: ['친구들이', '넓은 운동장에서', '술래잡기 해요'], distractors: ['바닷속에서', '잠을 자요'], actionEm: '🏃🏫' },
+    { slots: ['누가', '어디서', '어떻게 해요'], target: ['펭귄이', '하얀 얼음 위에서', '뒤뚱뒤뚱 걸어요'], distractors: ['사막에서', '날아가요'], actionEm: '🐧❄️' },
+    { slots: ['누가', '어디서', '어떻게 해요'], target: ['부엉이가', '큰 나무 위에서', '부엉부엉 울어요'], distractors: ['강물에서', '헤엄쳐요'], actionEm: '🦉🌳' },
+    { slots: ['누가', '어디서', '어떻게 해요'], target: ['기차가', '긴 철길 위를', '칙칙폭폭 달려요'], distractors: ['구름 위를', '헤엄쳐요'], actionEm: '🚂🛤️' },
+    { slots: ['누가', '어디서', '어떻게 해요'], target: ['개구리가', '연못 위에서', '개굴개굴 노래해요'], distractors: ['우주에서', '날아가요'], actionEm: '🐸🪷' }
   ],
   4: [
     { slots: ['누가', '어디로', '어떻게 떠나요'], target: ['우주비행사가', '반짝이는 달나라로', '로켓 타고 슝 날아가요'], distractors: ['걸어가요', '바다로'], actionEm: '👨‍🚀🚀🌕' },
-    { slots: ['누가', '무엇으로', '변신해요'], target: ['착한 마법사가', '황금 지팡이로', '멋진 호랑이로 변신해요'], distractors: ['돌을 던져요', '잠자요'], actionEm: '🧙‍♂️✨🐯' }
+    { slots: ['누가', '무엇으로', '변신해요'], target: ['착한 마법사가', '황금 지팡이로', '멋진 호랑이로 변신해요'], distractors: ['돌을 던져요', '잠자요'], actionEm: '🧙‍♂️✨🐯' },
+    { slots: ['누가', '무엇을 타고', '어디로 가요'], target: ['아기 공룡이', '구름 열차를 타고', '무지개 나라로 가요'], distractors: ['걸어서', '땅속으로'], actionEm: '🦖🌈🚂' },
+    { slots: ['누가', '누구와', '무엇을 해요'], target: ['꼬마 로봇이', '강아지 친구와', '보물 지도를 찾아요'], distractors: ['혼자서', '울어요'], actionEm: '🤖🐶🗺️' },
+    { slots: ['누가', '어디에서', '무엇을 봐요'], target: ['탐험가가', '커다란 망원경으로', '반짝이는 별을 봐요'], distractors: ['숟가락으로', '땅을 파요'], actionEm: '🔭⭐✨' },
+    { slots: ['누가', '무엇을 쓰고', '출발해요'], target: ['용감한 선장이', '해적 모자를 쓰고', '보물섬으로 출발해요'], distractors: ['이불을 덮고', '잠을 자요'], actionEm: '🏴‍☠️⛵🏝️' },
+    { slots: ['누가', '무엇을 들고', '노래해요'], target: ['아기 곰이', '반짝이는 마이크를 들고', '신나게 노래해요'], distractors: ['베개를 들고', '졸아요'], actionEm: '🐻🎤🎵' },
+    { slots: ['누가', '어디를 지나', '도착해요'], target: ['꼬마 자동차가', '알록달록 다리를 지나', '놀이터에 도착해요'], distractors: ['바다를 마시고', '잠들어요'], actionEm: '🚗🌉🎡' }
   ]
 };
 
 let currentLevel = 1;
 let currentQuestion = null;
-let wagonSlots = []; // 채워진 단어들 [ '티라노가', null, ... ]
+let shuffledCards = [];
+let lastTargetKey = '';
+let wagonSlots = [];
+let isDeparting = false;
 
-/* 사운드 */
 let audioCtx = null;
 function playSound(type) {
   try {
@@ -306,15 +322,11 @@ function playSound(type) {
       osc.start(t + dt);
       osc.stop(t + dt + d);
     };
-
     if (type === 'tap') {
       beep(550, 0.06, 0, 'sine', 0.1);
     } else if (type === 'horn') {
-      // 기차 경적 소리 뿌우우~
-      beep(330, 0.25, 0, 'triangle', 0.15);
-      beep(392, 0.35, 0.05, 'triangle', 0.15);
-    } else if (type === 'chug') {
-      beep(150, 0.08, 0, 'square', 0.08);
+      beep(330, 0.25, 0, 'triangle', 0.14);
+      beep(392, 0.35, 0.05, 'triangle', 0.14);
     } else if (type === 'win') {
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, 0.2, i * 0.1, 'triangle', 0.15));
     } else if (type === 'wrong') {
@@ -324,10 +336,32 @@ function playSound(type) {
   } catch(e) {}
 }
 
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 function startRound() {
+  isDeparting = false;
+  const trainRow = document.getElementById('train-row');
+  trainRow.classList.remove('departing');
+
   const pool = DATA_LEVELS[currentLevel];
-  currentQuestion = pool[Math.floor(Math.random() * pool.length)];
+  let q = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && q.target.join('|') === lastTargetKey) {
+    q = pool[(pool.indexOf(q) + 1) % pool.length];
+  }
+  currentQuestion = q;
+  lastTargetKey = q.target.join('|');
   wagonSlots = new Array(currentQuestion.slots.length).fill(null);
+  shuffledCards = shuffleArr([...currentQuestion.target, ...currentQuestion.distractors]);
+
+  document.getElementById('hint-emoji').textContent = currentQuestion.actionEm || '🚂';
+  document.getElementById('mission-text').textContent = '그림을 보고 어울리는 낱말 카드를 기차에 태워주세요!';
 
   renderTrain();
   renderCards();
@@ -347,15 +381,16 @@ function renderTrain() {
       <span class="wagon-word">${val || '빈자리 🪑'}</span>
     `;
 
-    // 채워진 칸 누르면 빼기
-    wagon.onclick = () => {
+    wagon.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (isDeparting) return;
       if (wagonSlots[idx]) {
         playSound('tap');
         wagonSlots[idx] = null;
         renderTrain();
         renderCards();
       }
-    };
+    });
 
     trainRow.appendChild(wagon);
   });
@@ -365,14 +400,7 @@ function renderCards() {
   const poolEl = document.getElementById('cards-pool');
   poolEl.innerHTML = '';
 
-  // 정답 단어 + 오답 단어 섞기
-  if (!currentQuestion._shuffledCards) {
-    const allWords = [...currentQuestion.target, ...currentQuestion.distractors];
-    // shuffle
-    currentQuestion._shuffledCards = allWords.sort(() => Math.random() - 0.5);
-  }
-
-  currentQuestion._shuffledCards.forEach(word => {
+  shuffledCards.forEach(word => {
     const isUsed = wagonSlots.includes(word);
     const card = document.createElement('button');
     card.className = `word-card ${isUsed ? 'used' : ''}`;
@@ -380,11 +408,11 @@ function renderCards() {
 
     card.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (isUsed) return;
-      // 첫 번째 빈 슬롯 찾기
+      if (isUsed || isDeparting) return;
       const emptyIdx = wagonSlots.indexOf(null);
       if (emptyIdx !== -1) {
         playSound('tap');
+        if (window.AinTTS) AinTTS.speak(word, { rate: 0.92 });
         wagonSlots[emptyIdx] = word;
         renderTrain();
         renderCards();
@@ -396,6 +424,7 @@ function renderCards() {
 }
 
 function resetWagons() {
+  if (isDeparting) return;
   playSound('tap');
   wagonSlots.fill(null);
   renderTrain();
@@ -403,27 +432,39 @@ function resetWagons() {
 }
 
 function checkSubmit() {
+  if (isDeparting) return;
   if (wagonSlots.includes(null)) {
     playSound('wrong');
-    alert('아직 비어 있는 기차 칸이 있어요! 낱말 카드를 더 태워주세요.');
+    if (window.AinUI) AinUI.showToast('빈 기차 칸이 남아 있어요! 낱말 카드를 더 태워주세요.', { type: 'warn', emoji: '🚂' });
+    if (window.AinTTS) AinTTS.speak('빈 기차 칸을 모두 채워 주세요!');
     return;
   }
 
   const isCorrect = wagonSlots.every((word, idx) => word === currentQuestion.target[idx]);
   if (isCorrect) {
-    playSound('horn');
-    setTimeout(() => playSound('win'), 250);
+    isDeparting = true;
     const fullText = wagonSlots.join(' ');
-    document.getElementById('win-sentence').textContent = fullText;
-    document.getElementById('win-emoji').textContent = currentQuestion.actionEm || '🦖🎉✨';
-    document.getElementById('win-modal').classList.add('show');
+    playSound('horn');
+    if (window.AinTTS) AinTTS.speak(fullText + '! 칙칙폭폭 출발!');
+    document.getElementById('train-row').classList.add('departing');
+    if (window.AinUI) AinUI.launchConfetti(28);
+    if (window.AinProgress) AinProgress.recordWin('sentence', 1);
+
+    setTimeout(() => {
+      playSound('win');
+      document.getElementById('win-sentence').textContent = fullText + '!';
+      document.getElementById('win-emoji').textContent = currentQuestion.actionEm || '🦖🎉✨';
+      document.getElementById('win-modal').classList.add('show');
+    }, 950);
   } else {
     playSound('wrong');
-    alert('어라? 기차 칸 순서가 조금 어색해요! 다시 한번 차근차근 읽어볼까요?');
+    if (window.AinUI) AinUI.showToast('순서가 조금 어색해요! 그림을 보고 다시 태워볼까요?', { type: 'error', emoji: '🤔' });
+    if (window.AinTTS) AinTTS.speak('순서가 조금 어색해요. 다시 한 번 읽어볼까요?');
   }
 }
 
-// 이벤트 리스너
+if (window.AinTTS) AinTTS.bindToggleButton(document.getElementById('tts-btn'));
+
 document.querySelectorAll('#level-bar .lvl-btn').forEach(b => {
   b.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -450,7 +491,6 @@ document.getElementById('next-btn').addEventListener('pointerdown', (e) => {
   startRound();
 });
 
-// 시작
 startRound();
 </script>
 </body>

@@ -492,10 +492,12 @@ async function win(){
   let t=msgs[Math.floor(Math.random()*msgs.length)];
   if(best && queue.length===best.length) t='최소한의 명령으로 딱 맞게 갔어요! 완벽해요! 🏆';
   document.getElementById('win-msg').textContent=t;
+  if(window.AinProgress) AinProgress.recordWin('coding', 1);
   document.getElementById('win-modal').classList.add('on');
 }
 
 loadLevel(1);
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

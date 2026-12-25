@@ -5,9 +5,10 @@
 ## 담겨 있는 것
 
 ```
-index.html        놀이터 첫 화면 (게임 카드 목록)
-games.json        게임 목록 데이터
-games/            게임 파일들 (sudoku, maze, math, coding, puzzle, clock, memory, hangul, pattern, bull, spot, world-flags)
+index.html        놀이터 첫 화면 (게임 카드 목록, 스티커북·도장판, 순서 편집)
+games.json        게임 목록 데이터 (17종)
+common/           공용 모듈 (theme.css, ui.js, tts.js, progress.js)
+games/            게임 파일들 (hanja, sudoku, maze, math, coding, puzzle, clock, memory, hangul, pattern, bull, spot, world-flags, market, sentence, balance, potion)
 ```
 
 ## 처음 한 번만 하는 설정

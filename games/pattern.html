@@ -369,6 +369,7 @@ function finish(){
   beep('win');confetti();
   document.getElementById('end-title').textContent= right===total?'전부 다 맞췄어요! 🌟':'다 풀었어요! 🎉';
   document.getElementById('end-msg').textContent=`${total}문제 중 ${right}문제 정답!`;
+  if(window.AinProgress) AinProgress.recordWin('pattern', 1);
   document.getElementById('end').classList.add('on');
 }
 function confetti(){
@@ -384,5 +385,6 @@ function confetti(){
 }
 fit();
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

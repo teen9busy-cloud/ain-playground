@@ -7,7 +7,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
 
     <style>
-        /* [폰트 설정] Pretendard */
+        /* [폰트 설정] Jua + Pretendard 폴백 */
+        @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
         @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 
         /* [테마 색상 설정] */
@@ -25,7 +26,7 @@
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Pretendard', sans-serif;
+            font-family: 'Jua', 'Pretendard', sans-serif;
             background-color: var(--bg-color);
             margin: 0;
             display: flex;
@@ -1017,7 +1018,8 @@
                 document.getElementById('visualization-area').style.opacity = '1';
                 renderVisualization(false); // 정답 모드로 렌더링
 
-                msgEl.innerText = "정답이에요! 참 잘했어요! 🎉";
+                if (window.AinProgress) AinProgress.recordWin('math', 1);
+msgEl.innerText = "정답이에요! 참 잘했어요! 🎉";
                 // 곱하기 설명 추가
                 if(currentProblem.op === '×') {
                     msgEl.innerHTML += `<br><span class="multiplication-hint">${currentProblem.n1}을(를) ${currentProblem.n2}번 더한 것과 같아요!</span>`;
@@ -1247,5 +1249,6 @@
 
         window.onload = showStartScreen;
     </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

@@ -523,11 +523,13 @@ function finish(){
   beep('win');
   document.getElementById('end-title').textContent = wrong===0?'전부 다 맞췄어요! 🌟':'다 풀었어요! 🎉';
   document.getElementById('end-msg').textContent = `${total}문제 중 ${right}문제 정답!`;
+  if(window.AinProgress) AinProgress.recordWin('clock', 1);
   document.getElementById('end').classList.add('on');
 }
 
 fit();
 drawClock(3,0);
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

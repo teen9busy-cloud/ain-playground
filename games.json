@@ -1,7 +1,17 @@
 {
   "title": "아인이의 놀이터",
-  "updated": "2026-11-28",
+  "updated": "2026-12-25",
   "games": [
+    {
+      "id": "hanja",
+      "title": "하늘 천! 한자 탐험",
+      "emoji": "🀄",
+      "desc": "하늘 천, 땅 지! 소리와 그림으로 신나게 배우는 단계별 급수 한자 놀이.",
+      "skill": "한자 · 어휘력",
+      "file": "games/hanja.html",
+      "color": "rose",
+      "category": "lang"
+    },
     {
       "id": "sudoku",
       "title": "스도쿠 대탐험",

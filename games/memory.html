@@ -306,6 +306,7 @@ function win(){
   const best=SIZES[sizeIdx].p*2;
   document.getElementById('end-msg').textContent=
     flips<=best ? `단 ${flips}번 만에! 기억력 천재예요! 🌟` : `${flips}번 뒤집어서 모두 찾았어요!`;
+  if(window.AinProgress) AinProgress.recordWin('memory', 1);
   document.getElementById('end').classList.add('on');
 }
 function confetti(){
@@ -320,5 +321,6 @@ function confetti(){
   }
 }
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

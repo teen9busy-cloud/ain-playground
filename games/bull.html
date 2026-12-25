@@ -1176,7 +1176,8 @@ function endFight(){
 }
 function duelEnd(iWon,stat){
   const w=iWon?me.b:op.b, l=iWon?op.b:me.b;
-  showModal(`<div class="em">${iWon?'🏆':'😤'}</div><h2>${w.n} 승리!</h2>
+  if (iWon && window.AinProgress) AinProgress.recordWin('bull', 1);
+showModal(`<div class="em">${iWon?'🏆':'😤'}</div><h2>${w.n} 승리!</h2>
     <p>${w.n} 가 ${l.n} 를 이겼습니다.<br>${stat}</p>
     <button class="m-go" onclick="closeModal();startDuel()">같은 소로 한 판 더!</button>
     <button class="m-alt" onclick="closeModal();startMode('duel')">다른 소 골라서 하기</button>
@@ -1205,7 +1206,8 @@ function cupWin(stat){
       <button class="m-alt" onclick="closeModal();go('s-bracket')">대진표 보기</button>`);
   }else{
     bracket.champ=me.b; renderBracket();
-    showModal(`<div class="em">🏆👑</div><h2>${me.b.n} 천하장사!</h2>
+    if (window.AinProgress) AinProgress.recordWin('bull', 2);
+showModal(`<div class="em">🏆👑</div><h2>${me.b.n} 천하장사!</h2>
       <p>8강, 4강, 결승을 모두 이겼습니다.<br>${stat}<br>
       아인이와 ${me.b.n} 가 대회 우승입니다. 박수 한번 주이소!!</p>
       <button class="m-go" onclick="closeModal();startMode('cup')">다른 소로 또 도전!</button>
@@ -1251,5 +1253,6 @@ window.addEventListener('pointerdown',function once(){
 });
 drawCaster('normal');
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

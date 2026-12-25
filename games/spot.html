@@ -848,7 +848,8 @@ function useHint(){
 /* ── 끝내기 ── */
 function finish(){
   if(timerId){ clearInterval(timerId); timerId=null; }
-  SFX.clear(); confetti();
+  if (window.AinProgress) AinProgress.recordWin('spot', 1);
+SFX.clear(); confetti();
   const sec=Math.floor((Date.now()-t0)/1000);
   let praise;
   if(hintsUsed===0 && wrongTaps<=2) praise='힌트도 안 쓰고 한 번에 찾았어요! 눈이 정말 좋네요! 👀';
@@ -897,5 +898,6 @@ function closeModal(){ document.getElementById('modal').classList.remove('on'); 
 
 buildStart();
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

@@ -455,6 +455,7 @@ function gameClear(){
   const best=(mazeCols-1)+(mazeRows-1);
   document.getElementById('win-msg').textContent =
     steps<=best ? `${steps}걸음! 최고로 짧은 길을 찾았어요! 🏆` : `${steps}걸음 만에 탈출 성공!`;
+  if(window.AinProgress) AinProgress.recordWin('maze', 1);
   setTimeout(()=>document.getElementById('win-modal').classList.add('on'),280);
 }
 function nextStage(){
@@ -481,5 +482,6 @@ function confetti(){
 /* 초기 */
 drawDino(document.getElementById('preview-dino').getContext('2d'),0,0,64,64);
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

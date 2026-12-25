@@ -732,6 +732,7 @@ function finish(){
   beep('win'); confetti();
   document.getElementById('end-title').textContent = right===total?'전부 다 맞췄어요! 🌟':'다 풀었어요! 🎉';
   document.getElementById('end-msg').textContent=`${LEVELS[level].l} 단계에서 ${total}문제 중 ${right}낱말을 만들었어요!`;
+  if(window.AinProgress) AinProgress.recordWin('hangul', 1);
   document.getElementById('end').classList.add('on');
 }
 function confetti(){
@@ -763,5 +764,6 @@ window.__solve=()=>{                       // 남은 칸을 정답 타일로 채
 };
 fit();
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

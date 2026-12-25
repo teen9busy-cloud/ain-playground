@@ -1311,7 +1311,8 @@ function checkGameWin() {
   playSound('win');
   setBanner('🎉 와아아! 모든 칸을 완벽하게 맞췄어요! 최고예요!', 'win');
   setTimeout(() => {
-    document.getElementById('win-modal').classList.add('show');
+    if(window.AinProgress) AinProgress.recordWin('sudoku', 1);
+  document.getElementById('win-modal').classList.add('show');
   }, 400);
 }
 
@@ -1451,5 +1452,6 @@ window.addEventListener('resize', () => renderBoard());
 updateNavUI();
 startNewGame();
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>하늘 천! 한자 탐험 · 아인이의 놀이터</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🀄</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/theme.css">
+<style>
+:root {
+  --bg: #FFF7ED;
+  --panel: #FFFFFF;
+  --primary: #E11D48;
+  --primary-d: #BE123C;
+  --accent: #F59E0B;
+  --accent-d: #D97706;
+  --ink: #1E293B;
+  --muted: #64748B;
+  --line: #FED7AA;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  font-family: var(--ain-font, 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif);
+  background: radial-gradient(1000px 500px at 12% -8%, #FFE4E6 0%, transparent 60%),
+              radial-gradient(900px 450px at 88% 12%, #FEF3C7 0%, transparent 60%),
+              var(--bg);
+  color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 6px 12px 10px;
+}
+
+/* 한국 정자체 한자 전용 글꼴 (Jua에는 한자 글리프가 없으므로 분리 필수) */
+.hanja-char {
+  font-family: 'Noto Serif KR', 'Batang', 'Nanum Myeongjo', 'Malgun Gothic', serif;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.home-btn {
+  position: fixed; top: 8px; left: 8px; z-index: 50;
+  background: rgba(255, 255, 255, 0.95); color: #475569;
+  padding: 8px 18px; border-radius: 999px; font-size: 15px;
+  text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 2px solid #CBD5E1; display: flex; align-items: center; gap: 4px;
+}
+.home-btn:active { transform: scale(0.96); }
+
+.header {
+  width: 100%; max-width: 980px; display: flex;
+  align-items: center; justify-content: space-between; gap: 8px;
+  padding-left: 105px; min-height: 44px; flex-shrink: 0; flex-wrap: wrap;
+}
+.header-left { display: flex; align-items: center; gap: 8px; }
+h1 { font-size: clamp(20px, 3vh, 26px); margin: 0; color: #9F1239; font-weight: normal; }
+
+.study-btn {
+  background: #FEF3C7; color: #92400E; border: 2px solid #FCD34D;
+  border-radius: 999px; padding: 6px 14px; font-size: 14px;
+  font-family: inherit; cursor: pointer; font-weight: bold;
+  box-shadow: 0 2px 0 #F59E0B; white-space: nowrap;
+}
+.study-btn:active { transform: translateY(2px); box-shadow: none; }
+
+/* 단계 + 모드 바 */
+.top-bars {
+  width: 100%; max-width: 980px; display: flex; flex-direction: column;
+  gap: 5px; flex-shrink: 0;
+}
+.level-tabs {
+  display: flex; gap: 4px; background: #FDE68A; padding: 4px;
+  border-radius: 14px;
+}
+.lvl-btn {
+  flex: 1; background: transparent; border: none; padding: 6px 4px;
+  border-radius: 10px; font-size: clamp(12px, 1.8vh, 14px); font-family: inherit;
+  color: #78350F; cursor: pointer; white-space: nowrap; text-align: center;
+}
+.lvl-btn.active {
+  background: var(--primary); color: #FFF; font-weight: bold;
+  box-shadow: 0 2px 6px rgba(225,29,72,0.35);
+}
+
+.mode-bar {
+  display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap;
+}
+.mode-btn {
+  background: #FFF; border: 2px solid #FECDD3; color: #881337;
+  padding: 5px 14px; border-radius: 999px; font-size: 14px; font-family: inherit;
+  cursor: pointer; white-space: nowrap;
+}
+.mode-btn.active {
+  background: #FFE4E6; border-color: var(--primary); color: var(--primary-d); font-weight: bold;
+}
+.progress-pill {
+  background: #FFF; border: 2px solid #E2E8F0; border-radius: 999px;
+  padding: 4px 12px; font-size: 14px; color: #475569;
+}
+
+/* 메인 게임 보드 */
+.main-area {
+  width: 100%; max-width: 980px; flex: 1; min-height: 0;
+  display: flex; gap: 14px; align-items: stretch; justify-content: center;
+  padding: 4px 0;
+}
+
+/* 좌측: 문제 카드 */
+.question-pane {
+  flex: 1.05; background: var(--panel); border-radius: 26px;
+  border: 3px solid #FDA4AF; box-shadow: 0 8px 24px rgba(225,29,72,0.08);
+  padding: 16px; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between; text-align: center;
+}
+
+.q-label {
+  background: #FFF1F2; border: 2px solid #FECDD3; color: #9F1239;
+  padding: 6px 16px; border-radius: 999px; font-size: clamp(14px, 2.1vh, 17px);
+}
+
+.q-center {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; flex: 1;
+}
+.q-big-hanja {
+  font-size: clamp(86px, 16vh, 130px); color: #1E293B;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.q-big-emoji {
+  font-size: clamp(54px, 9vh, 76px); line-height: 1.1;
+}
+.q-big-text {
+  font-size: clamp(28px, 5vh, 42px); color: #9F1239;
+}
+.q-word-slots {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+}
+.word-slot {
+  width: 82px; height: 82px; border-radius: 20px;
+  border: 3px dashed #FDA4AF; background: #FFF1F2;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; color: #9F1239;
+}
+.word-slot.filled {
+  border-style: solid; border-color: var(--primary); background: #FEF3C7;
+  animation: popIn 0.2s ease;
+}
+
+.q-hint-box {
+  width: 100%; background: #FFFBEB; border: 2px dashed #FCD34D;
+  border-radius: 16px; padding: 8px 12px; font-size: clamp(14px, 2vh, 16px);
+  color: #92400E; min-height: 44px; display: flex; align-items: center;
+  justify-content: center; gap: 8px; word-break: keep-all;
+}
+
+.q-tools { display: flex; gap: 8px; width: 100%; justify-content: center; }
+.tool-pill-btn {
+  background: #F8FAFC; border: 2px solid #CBD5E1; color: #334155;
+  border-radius: 14px; padding: 8px 16px; font-size: 15px; font-family: inherit;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.tool-pill-btn:active { transform: scale(0.96); }
+.tool-pill-btn.hint { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+
+/* 우측: 4지선다 보기 영역 */
+.choices-pane {
+  flex: 1.15; background: var(--panel); border-radius: 26px;
+  border: 3px solid #FDE68A; box-shadow: 0 8px 24px rgba(245,158,11,0.08);
+  padding: 14px; display: flex; flex-direction: column; justify-content: center;
+}
+.choices-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  height: 100%; max-height: 360px;
+}
+.choice-btn {
+  background: #FFFBEB; border: 3px solid #FCD34D; border-radius: 22px;
+  cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px;
+  padding: 12px 8px; font-family: inherit;
+  box-shadow: 0 5px 0 #F59E0B; transition: transform 0.08s, background 0.15s;
+}
+.choice-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #F59E0B; }
+.choice-btn .ch-hanja { font-size: clamp(46px, 8vh, 66px); color: #1E293B; }
+.choice-btn .ch-text { font-size: clamp(20px, 3vh, 26px); color: #78350F; word-break: keep-all; }
+.choice-btn .ch-sub { font-size: 14px; color: #92400E; }
+
+.choice-btn.correct {
+  background: #DCFCE7; border-color: #16A34A; box-shadow: 0 5px 0 #15803D;
+}
+.choice-btn.wrong {
+  background: #FEE2E2; border-color: #EF4444; box-shadow: 0 5px 0 #B91C1C;
+  animation: shake 0.3s ease;
+}
+
+@keyframes popIn { 0%{transform:scale(0.75);opacity:0} 100%{transform:scale(1);opacity:1} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+/* 모달 (한자 공부방 & 세트 완료) */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+  z-index: 120; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-overlay.show { display: flex; }
+.modal-card {
+  background: #FFF; border-radius: 26px; padding: 24px 20px;
+  text-align: center; max-width: 440px; width: 100%; border: 5px solid var(--primary);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25); animation: popIn 0.25s ease;
+}
+.modal-card.wide { max-width: 720px; max-height: 86vh; display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.study-head {
+  padding: 14px 18px; background: #FFF1F2; border-bottom: 2px solid #FECDD3;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.study-head h2 { margin: 0; font-size: 22px; color: #9F1239; font-weight: normal; }
+.study-close {
+  background: #FFF; border: 2px solid #FDA4AF; border-radius: 999px;
+  width: 38px; height: 38px; font-size: 18px; cursor: pointer; color: #9F1239;
+}
+.study-grid {
+  padding: 14px; overflow-y: auto; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px;
+}
+.study-item {
+  background: #FFFBEB; border: 2px solid #FDE68A; border-radius: 16px;
+  padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column;
+  align-items: center; gap: 3px;
+}
+.study-item:active { transform: scale(0.95); background: #FEF3C7; }
+.study-item .si-char { font-size: 40px; color: #1E293B; }
+.study-item .si-read { font-size: 16px; color: #9F1239; font-weight: bold; }
+.study-item .si-hint { font-size: 12px; color: #64748B; word-break: keep-all; }
+
+.modal-card .em { font-size: 62px; margin-bottom: 6px; }
+.modal-card h2 { margin: 6px 0 10px; font-size: 26px; color: var(--primary-d); }
+.modal-card p { margin: 0 0 16px; font-size: 17px; color: #475569; line-height: 1.5; }
+.modal-btn {
+  width: 100%; background: var(--primary); color: #FFF; border: none;
+  border-radius: 16px; padding: 14px; font-size: 20px; font-family: inherit;
+  cursor: pointer; box-shadow: 0 5px 0 var(--primary-d);
+}
+.modal-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-d); }
+
+@media (max-width: 720px) {
+  .header { padding-left: 95px; }
+  .main-area { flex-direction: column; gap: 8px; }
+  .q-big-hanja { font-size: 72px; }
+  .choice-btn .ch-hanja { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+
+<a class="home-btn" href="../index.html">🏠 놀이터로</a>
+
+<header class="header">
+  <div class="header-left">
+    <h1>🀄 하늘 천! 한자 탐험</h1>
+    <button class="ain-tts-btn" id="tts-btn">🔊 소리 켬</button>
+  </div>
+  <button class="study-btn" id="open-study">📖 이 단계 한자 미리보기</button>
+</header>
+
+<section class="top-bars">
+  <nav class="level-tabs" id="level-bar">
+    <button class="lvl-btn active" data-lvl="1">1단계 (🌱 천자문 첫걸음)</button>
+    <button class="lvl-btn" data-lvl="2">2단계 (⭐ 8급 숫자·가족)</button>
+    <button class="lvl-btn" data-lvl="3">3단계 (🌟 8급 방향·학교)</button>
+    <button class="lvl-btn" data-lvl="4">4단계 (👑 7급 계절·자연)</button>
+  </nav>
+  <div class="mode-bar" id="mode-bar">
+    <button class="mode-btn active" data-mode="findHanja">🔊 뜻·소리 보고 한자 찾기</button>
+    <button class="mode-btn" data-mode="findRead">🀄 한자 보고 뜻·음 맞추기</button>
+    <button class="mode-btn" data-mode="wordCombine">✨ 두 글자 낱말 합체</button>
+    <span class="progress-pill" id="progress-pill">문제 1 / 5</span>
+  </div>
+</section>
+
+<main class="main-area">
+  <section class="question-pane">
+    <div class="q-label" id="q-label">소리와 뜻을 보고 알맞은 한자를 찾아보세요!</div>
+    <div class="q-center" id="q-center"></div>
+    <div class="q-hint-box" id="q-hint">💡 힌트 버튼을 누르면 그림 설명이 나와요!</div>
+    <div class="q-tools">
+      <button class="tool-pill-btn" id="replay-btn">🔊 다시 듣기</button>
+      <button class="tool-pill-btn hint" id="hint-btn">💡 그림 힌트</button>
+    </div>
+  </section>
+
+  <section class="choices-pane">
+    <div class="choices-grid" id="choices-grid"></div>
+  </section>
+</main>
+
+<!-- 한자 미리보기 공부방 모달 -->
+<div class="modal-overlay" id="study-modal">
+  <div class="modal-card wide">
+    <div class="study-head">
+      <h2 id="study-title">📖 한자 카드 공부방 (누르면 읽어줘요!)</h2>
+      <button class="study-close" id="study-close">✕</button>
+    </div>
+    <div class="study-grid" id="study-grid"></div>
+  </div>
+</div>
+
+<!-- 5문제 완료 축하 모달 -->
+<div class="modal-overlay" id="win-modal">
+  <div class="modal-card">
+    <div class="em">🏆🀄✨</div>
+    <h2>우와! 한자 박사님!</h2>
+    <p id="win-desc">5문제를 모두 멋지게 맞혔어요!<br>스티커북에 별 2개가 쌓였어요! ⭐</p>
+    <button class="modal-btn" id="next-set-btn">한 번 더 도전하기 🚀</button>
+  </div>
+</div>
+
+<script src="../common/ui.js"></script>
+<script src="../common/tts.js"></script>
+<script src="../common/progress.js"></script>
+<script>
+"use strict";
+
+/* ============================================================
+   단일 출처 한자 데이터베이스 (68자, 1~4단계)
+   - 각 항목: ch(한자), hun(훈), um(음), em(이모지), hint(그림 연상), lvl(단계)
+   ============================================================ */
+const HANJA_DB = [
+  // 1단계: 천자문 첫걸음 & 자연 상형문자 (16자)
+  { ch:'天', hun:'하늘', um:'천', em:'🌌', hint:'사람(大) 머리 위에 넓게 펼쳐진 하늘', lvl:1 },
+  { ch:'地', hun:'땅', um:'지', em:'🌍', hint:'흙(土)이 넓게 펼쳐져 있는 땅', lvl:1 },
+  { ch:'日', hun:'날', um:'일', em:'☀️', hint:'동그랗고 환하게 빛나는 해의 모양', lvl:1 },
+  { ch:'月', hun:'달', um:'월', em:'🌙', hint:'밤하늘에 뜬 초승달 모양', lvl:1 },
+  { ch:'火', hun:'불', um:'화', em:'🔥', hint:'활활 타오르는 불꽃 모양', lvl:1 },
+  { ch:'水', hun:'물', um:'수', em:'💧', hint:'졸졸 흘러가는 물줄기 모양', lvl:1 },
+  { ch:'木', hun:'나무', um:'목', em:'🌳', hint:'가지와 뿌리가 뻗은 나무 모양', lvl:1 },
+  { ch:'金', hun:'쇠', um:'금', em:'🪙', hint:'땅속에서 반짝이는 쇠와 금', lvl:1 },
+  { ch:'土', hun:'흙', um:'토', em:'🪴', hint:'땅 위에 싹이 돋아나는 흙', lvl:1 },
+  { ch:'山', hun:'뫼', um:'산', em:'⛰️', hint:'봉우리가 세 개 솟은 산 모양', lvl:1 },
+  { ch:'川', hun:'내', um:'천', em:'🏞️', hint:'시냇물이 나란히 흐르는 모양', lvl:1 },
+  { ch:'人', hun:'사람', um:'인', em:'🚶', hint:'두 다리로 서서 걷는 사람 모양', lvl:1 },
+  { ch:'口', hun:'입', um:'구', em:'👄', hint:'아~ 하고 벌린 입 모양', lvl:1 },
+  { ch:'目', hun:'눈', um:'목', em:'👀', hint:'눈동자가 담긴 눈 모양', lvl:1 },
+  { ch:'手', hun:'손', um:'수', em:'✋', hint:'다섯 손가락을 펼친 손 모양', lvl:1 },
+  { ch:'足', hun:'발', um:'족', em:'🦶', hint:'무릎 아래 발이 걸어가는 모양', lvl:1 },
+
+  // 2단계: 8급 기초 · 숫자와 가족 (18자)
+  { ch:'一', hun:'한', um:'일', em:'1️⃣', hint:'손가락 하나를 옆으로 누인 모양', lvl:2 },
+  { ch:'二', hun:'두', um:'이', em:'2️⃣', hint:'줄이 두 개 나란히!', lvl:2 },
+  { ch:'三', hun:'석', um:'삼', em:'3️⃣', hint:'줄이 세 개 나란히!', lvl:2 },
+  { ch:'四', hun:'넉', um:'사', em:'4️⃣', hint:'네모 안에 숫자 넷', lvl:2 },
+  { ch:'五', hun:'다섯', um:'오', em:'5️⃣', hint:'한 손의 다섯 손가락', lvl:2 },
+  { ch:'六', hun:'여섯', um:'육', em:'6️⃣', hint:'지붕 아래 다리가 펼쳐진 여섯', lvl:2 },
+  { ch:'七', hun:'일곱', um:'칠', em:'7️⃣', hint:'숫자 일곱', lvl:2 },
+  { ch:'八', hun:'여덟', um:'팔', em:'8️⃣', hint:'양쪽으로 갈라진 모양의 여덟', lvl:2 },
+  { ch:'九', hun:'아홉', um:'구', em:'9️⃣', hint:'팔을 구부린 모양의 아홉', lvl:2 },
+  { ch:'十', hun:'열', um:'십', em:'🔟', hint:'가로와 세로가 십(+)자로 만난 열', lvl:2 },
+  { ch:'父', hun:'아비', um:'부', em:'👨', hint:'가족을 지켜주는 든든한 아빠', lvl:2 },
+  { ch:'母', hun:'어미', um:'모', em:'👩', hint:'아기를 따뜻하게 안아주는 엄마', lvl:2 },
+  { ch:'兄', hun:'형', um:'형', em:'👦', hint:'먼저 태어나 동생을 챙기는 형', lvl:2 },
+  { ch:'弟', hun:'아우', um:'제', em:'🧒', hint:'형을 따르는 귀여운 동생', lvl:2 },
+  { ch:'王', hun:'임금', um:'왕', em:'👑', hint:'하늘·사람·땅을 잇는 임금님', lvl:2 },
+  { ch:'女', hun:'계집', um:'녀', em:'👧', hint:'단정히 앉은 여자 모양', lvl:2 },
+  { ch:'子', hun:'아들', um:'자', em:'👶', hint:'두 팔을 벌린 귀여운 아이 모양', lvl:2 },
+  { ch:'大', hun:'큰', um:'대', em:'🦖', hint:'두 팔과 다리를 크게 벌린 모양', lvl:2 },
+
+  // 3단계: 8급 마스터 · 방향·학교·나라 (18자)
+  { ch:'小', hun:'작을', um:'소', em:'🐜', hint:'작은 알갱이 세 개 모양', lvl:3 },
+  { ch:'中', hun:'가운데', um:'중', em:'🎯', hint:'네모의 정가운데를 뚫은 모양', lvl:3 },
+  { ch:'上', hun:'위', um:'상', em:'⬆️', hint:'기준선 위쪽을 가리키는 모양', lvl:3 },
+  { ch:'下', hun:'아래', um:'하', em:'⬇️', hint:'기준선 아래쪽을 가리키는 모양', lvl:3 },
+  { ch:'左', hun:'왼', um:'좌', em:'⬅️', hint:'왼쪽 방향을 뜻해요', lvl:3 },
+  { ch:'右', hun:'오른', um:'우', em:'➡️', hint:'오른쪽 방향을 뜻해요', lvl:3 },
+  { ch:'東', hun:'동녘', um:'동', em:'🌅', hint:'나무(木) 사이로 해(日)가 뜨는 동쪽', lvl:3 },
+  { ch:'西', hun:'서녘', um:'서', em:'🌇', hint:'해가 지면 새가 둥지로 가는 서쪽', lvl:3 },
+  { ch:'南', hun:'남녘', um:'남', em:'🧭', hint:'따뜻한 남쪽 방향', lvl:3 },
+  { ch:'北', hun:'북녘', um:'북', em:'❄️', hint:'두 사람이 등을 맞댄 추운 북쪽', lvl:3 },
+  { ch:'門', hun:'문', um:'문', em:'🚪', hint:'양쪽으로 열리는 대문 모양', lvl:3 },
+  { ch:'校', hun:'학교', um:'교', em:'🏫', hint:'친구들과 공부하는 학교', lvl:3 },
+  { ch:'學', hun:'배울', um:'학', em:'📚', hint:'아이(子)가 지붕 아래서 배우는 모양', lvl:3 },
+  { ch:'生', hun:'날', um:'생', em:'🌱', hint:'땅에서 새싹이 쑥 자라나는 모양', lvl:3 },
+  { ch:'先', hun:'먼저', um:'선', em:'🥇', hint:'남보다 앞서 먼저 나아가는 모양', lvl:3 },
+  { ch:'年', hun:'해', um:'년', em:'📅', hint:'곡식이 익어 한 해가 지나는 뜻', lvl:3 },
+  { ch:'韓', hun:'나라', um:'한', em:'🇰🇷', hint:'우리나라 대한민국의 한', lvl:3 },
+  { ch:'國', hun:'나라', um:'국', em:'🗺️', hint:'국경 안에 사람들이 사는 나라', lvl:3 },
+
+  // 4단계: 7급 맛보기 · 계절과 세상 (16자)
+  { ch:'春', hun:'봄', um:'춘', em:'🌸', hint:'따뜻한 해(日) 아래 새싹이 돋는 봄', lvl:4 },
+  { ch:'夏', hun:'여름', um:'하', em:'🏖️', hint:'해가 쨍쨍한 신나는 여름', lvl:4 },
+  { ch:'秋', hun:'가을', um:'추', em:'🍁', hint:'벼(禾)가 불(火)처럼 붉게 익는 가을', lvl:4 },
+  { ch:'冬', hun:'겨울', um:'동', em:'⛄', hint:'얼음이 꽁꽁 어는 겨울', lvl:4 },
+  { ch:'花', hun:'꽃', um:'화', em:'🌷', hint:'풀(艹) 위에서 활짝 피는 꽃', lvl:4 },
+  { ch:'草', hun:'풀', um:'초', em:'🌿', hint:'들판에 돋아난 초록 풀', lvl:4 },
+  { ch:'林', hun:'수풀', um:'림', em:'🌲', hint:'나무(木) 두 그루가 모인 숲', lvl:4 },
+  { ch:'森', hun:'빽빽할', um:'삼', em:'🌳', hint:'나무(木) 세 그루가 빽빽한 큰 숲', lvl:4 },
+  { ch:'雨', hun:'비', um:'우', em:'🌧️', hint:'구름에서 빗방울이 똑똑 떨어지는 모양', lvl:4 },
+  { ch:'風', hun:'바람', um:'풍', em:'💨', hint:'시원하게 불어오는 바람', lvl:4 },
+  { ch:'電', hun:'번개', um:'전', em:'⚡', hint:'비(雨) 올 때 번쩍이는 번개와 전기', lvl:4 },
+  { ch:'車', hun:'수레', um:'차', em:'🚗', hint:'바퀴가 달린 자동차 모양', lvl:4 },
+  { ch:'船', hun:'배', um:'선', em:'🚢', hint:'물 위를 떠다니는 배', lvl:4 },
+  { ch:'空', hun:'빌', um:'공', em:'☁️', hint:'탁 트여 비어 있는 넓은 하늘', lvl:4 },
+  { ch:'海', hun:'바다', um:'해', em:'🌊', hint:'물(氵)이 끝없이 모인 넓은 바다', lvl:4 },
+  { ch:'白', hun:'흰', um:'백', em:'⬜', hint:'눈처럼 깨끗한 하얀색', lvl:4 }
+];
+
+/* 두 글자 낱말 합체 데이터 (단계별 누적 한자로만 구성) */
+const WORD_PAIRS = [
+  { chars:['火','山'], word:'화산', meaning:'불이 뿜어 나오는 산', em:'🌋', minLvl:1 },
+  { chars:['天','地'], word:'천지', meaning:'하늘과 땅', em:'🌍', minLvl:1 },
+  { chars:['日','月'], word:'일월', meaning:'해와 달', em:'🌞', minLvl:1 },
+  { chars:['木','手'], word:'목수', meaning:'나무로 집을 짓는 사람', em:'🪚', minLvl:1 },
+  { chars:['大','王'], word:'대왕', meaning:'가장 큰 임금님', em:'👑', minLvl:2 },
+  { chars:['父','母'], word:'부모', meaning:'아빠와 엄마', em:'👨‍👩‍👦', minLvl:2 },
+  { chars:['兄','弟'], word:'형제', meaning:'형과 동생', em:'👦', minLvl:2 },
+  { chars:['王','子'], word:'왕자', meaning:'임금님의 아들', em:'🤴', minLvl:2 },
+  { chars:['大','人'], word:'대인', meaning:'마음이 큰 어른', em:'🧑', minLvl:2 },
+  { chars:['學','校'], word:'학교', meaning:'친구들과 배우는 곳', em:'🏫', minLvl:3 },
+  { chars:['學','生'], word:'학생', meaning:'학교에서 배우는 사람', em:'🎒', minLvl:3 },
+  { chars:['韓','國'], word:'한국', meaning:'우리나라 대한민국', em:'🇰🇷', minLvl:3 },
+  { chars:['上','下'], word:'상하', meaning:'위와 아래', em:'↕️', minLvl:3 },
+  { chars:['左','右'], word:'좌우', meaning:'왼쪽과 오른쪽', em:'↔️', minLvl:3 },
+  { chars:['電','車'], word:'전차', meaning:'전기로 달리는 기차', em:'🚃', minLvl:4 },
+  { chars:['花','草'], word:'화초', meaning:'예쁜 꽃과 풀', em:'🌷', minLvl:4 },
+  { chars:['大','海'], word:'대해', meaning:'아주 넓은 바다', em:'🌊', minLvl:4 },
+  { chars:['春','風'], word:'춘풍', meaning:'따뜻한 봄바람', em:'🌸', minLvl:4 }
+];
+
+const HANJA_MAP = Object.fromEntries(HANJA_DB.map(h => [h.ch, h]));
+const SET_SIZE = 5;
+
+let currentLevel = 1;
+let currentMode = 'findHanja';
+let qIndex = 0;
+let currentQ = null;
+let lastKey = '';
+let locked = false;
+let wordPicked = []; // 모드3에서 고른 글자들
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getLevelPool(lvl) {
+  return HANJA_DB.filter(h => h.lvl === lvl);
+}
+function getUpToLevelPool(lvl) {
+  return HANJA_DB.filter(h => h.lvl <= lvl);
+}
+
+/* 로드 시 낱말 합체 데이터 무결성 자동 검증 (클 과장 체크포인트) */
+const VALID_WORDS = WORD_PAIRS.filter(wp =>
+  wp.chars.every(c => HANJA_MAP[c] && HANJA_MAP[c].lvl <= wp.minLvl)
+);
+
+function readingOf(h) {
+  return `${h.hun} ${h.um}`;
+}
+
+function speakQuestion() {
+  if (!window.AinTTS || !currentQ) return;
+  if (currentMode === 'findHanja') {
+    AinTTS.speak(`${readingOf(currentQ.answer)}! ${readingOf(currentQ.answer)} 한자를 찾아보세요.`);
+  } else if (currentMode === 'findRead') {
+    AinTTS.speak('이 한자는 어떻게 읽을까요? 힌트를 눌러볼 수도 있어요.');
+  } else {
+    AinTTS.speak(`${currentQ.word}! ${currentQ.meaning}. 두 글자를 순서대로 골라 합체해 보세요!`);
+  }
+}
+
+function nextQuestion() {
+  locked = false;
+  document.getElementById('progress-pill').textContent = `문제 ${qIndex + 1} / ${SET_SIZE}`;
+  document.getElementById('q-hint').textContent = '💡 힌트 버튼을 누르면 그림 설명이 나와요!';
+
+  if (currentMode === 'wordCombine') {
+    setupWordQuestion();
+  } else {
+    setupSingleQuestion();
+  }
+  speakQuestion();
+}
+
+function setupSingleQuestion() {
+  const pool = getLevelPool(currentLevel);
+  let ans = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && ans.ch === lastKey) {
+    ans = pool[(pool.indexOf(ans) + 1) % pool.length];
+  }
+  lastKey = ans.ch;
+
+  // 핵심: 동음(um) 또는 같은 훈(hun) 한자는 오답 보기에서 자동 제외!
+  const allPool = getUpToLevelPool(currentLevel);
+  const safeDistractors = shuffle(
+    allPool.filter(h => h.ch !== ans.ch && h.um !== ans.um && h.hun !== ans.hun)
+  ).slice(0, 3);
+  const options = shuffle([ans, ...safeDistractors]);
+
+  currentQ = { answer: ans, options };
+
+  const center = document.getElementById('q-center');
+  const grid = document.getElementById('choices-grid');
+  grid.innerHTML = '';
+
+  if (currentMode === 'findHanja') {
+    document.getElementById('q-label').textContent = '뜻과 소리를 보고 알맞은 한자를 골라보세요!';
+    center.innerHTML = `
+      <div class="q-big-emoji">${ans.em}</div>
+      <div class="q-big-text">${readingOf(ans)}</div>
+    `;
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = `<span class="ch-hanja hanja-char">${opt.ch}</span>`;
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleSingleChoice(opt, btn);
+      });
+      grid.appendChild(btn);
+    });
+  } else {
+    document.getElementById('q-label').textContent = '이 한자는 어떤 뜻과 소리일까요?';
+    center.innerHTML = `<div class="q-big-hanja hanja-char">${ans.ch}</div>`;
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = `
+        <span style="font-size:32px">${opt.em}</span>
+        <span class="ch-text">${readingOf(opt)}</span>
+      `;
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleSingleChoice(opt, btn);
+      });
+      grid.appendChild(btn);
+    });
+  }
+}
+
+function handleSingleChoice(opt, btn) {
+  if (locked) return;
+  const ans = currentQ.answer;
+  if (opt.ch === ans.ch) {
+    locked = true;
+    btn.classList.add('correct');
+    if (window.AinUI) AinUI.playSound('good');
+    if (window.AinTTS) AinTTS.speak(`딩동댕! ${readingOf(ans)}!`);
+    document.getElementById('q-hint').textContent = `🎉 정답! ${ans.ch} (${readingOf(ans)}) — ${ans.hint}`;
+    setTimeout(advanceSet, 950);
+  } else {
+    btn.classList.add('wrong');
+    if (window.AinUI) {
+      AinUI.playSound('wrong');
+      AinUI.showToast(`앗! ${opt.ch}는 "${readingOf(opt)}"이에요. 다시 찾아볼까요?`, { type: 'warn', emoji: '🤔' });
+    }
+    if (window.AinTTS) AinTTS.speak(`그건 ${readingOf(opt)}이에요. 다시 골라볼까요?`);
+    setTimeout(() => btn.classList.remove('wrong'), 450);
+  }
+}
+
+function setupWordQuestion() {
+  const candidates = VALID_WORDS.filter(w => w.minLvl <= currentLevel);
+  let wp = candidates[Math.floor(Math.random() * candidates.length)];
+  if (candidates.length > 1 && wp.word === lastKey) {
+    wp = candidates[(candidates.indexOf(wp) + 1) % candidates.length];
+  }
+  lastKey = wp.word;
+  wordPicked = [null, null];
+
+  const c0 = HANJA_MAP[wp.chars[0]];
+  const c1 = HANJA_MAP[wp.chars[1]];
+  const usedUms = new Set([c0.um, c1.um]);
+  const extras = shuffle(
+    getUpToLevelPool(currentLevel).filter(h => h.ch !== c0.ch && h.ch !== c1.ch && !usedUms.has(h.um))
+  ).slice(0, 2);
+  const options = shuffle([c0, c1, ...extras]);
+
+  currentQ = { ...wp, items: [c0, c1], options };
+
+  document.getElementById('q-label').textContent = '두 한자를 순서대로 눌러 낱말을 합체해 보세요!';
+  renderWordCenter();
+
+  const grid = document.getElementById('choices-grid');
+  grid.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `
+      <span class="ch-hanja hanja-char">${opt.ch}</span>
+      <span class="ch-sub">${readingOf(opt)}</span>
+    `;
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleWordPick(opt, btn);
+    });
+    grid.appendChild(btn);
+  });
+}
+
+function renderWordCenter() {
+  const center = document.getElementById('q-center');
+  center.innerHTML = `
+    <div class="q-big-emoji">${currentQ.em}</div>
+    <div class="q-big-text">${currentQ.word} <span style="font-size:0.55em;color:#64748B">(${currentQ.meaning})</span></div>
+    <div class="q-word-slots">
+      <div class="word-slot hanja-char ${wordPicked[0] ? 'filled' : ''}">${wordPicked[0] || '?'}</div>
+      <span style="font-size:28px;color:#F59E0B">+</span>
+      <div class="word-slot hanja-char ${wordPicked[1] ? 'filled' : ''}">${wordPicked[1] || '?'}</div>
+    </div>
+  `;
+}
+
+function handleWordPick(opt, btn) {
+  if (locked) return;
+  const stepIdx = wordPicked[0] === null ? 0 : 1;
+  const expected = currentQ.chars[stepIdx];
+
+  if (opt.ch === expected) {
+    wordPicked[stepIdx] = opt.ch;
+    btn.classList.add('correct');
+    if (window.AinUI) AinUI.playSound('good');
+    renderWordCenter();
+
+    if (stepIdx === 1) {
+      locked = true;
+      if (window.AinTTS) AinTTS.speak(`합체 성공! ${currentQ.word}! ${currentQ.meaning}!`);
+      document.getElementById('q-hint').textContent = `🎉 합체 성공! ${currentQ.chars.join('')} (${currentQ.word})`;
+      setTimeout(advanceSet, 1000);
+    } else {
+      if (window.AinTTS) AinTTS.speak(`${readingOf(opt)}! 이제 두 번째 글자를 골라요!`);
+    }
+  } else {
+    btn.classList.add('wrong');
+    if (window.AinUI) {
+      AinUI.playSound('wrong');
+      AinUI.showToast(`${stepIdx + 1}번째 글자는 "${currentQ.word[stepIdx]}" 소리가 나는 한자예요!`, { type: 'warn', emoji: '💡' });
+    }
+    setTimeout(() => btn.classList.remove('wrong'), 450);
+  }
+}
+
+function advanceSet() {
+  qIndex++;
+  if (qIndex >= SET_SIZE) {
+    if (window.AinUI) {
+      AinUI.playSound('win');
+      AinUI.launchConfetti(32);
+    }
+    if (window.AinProgress) AinProgress.recordWin('hanja', 2);
+    if (window.AinTTS) AinTTS.speak('우와! 다섯 문제를 모두 맞혔어요! 진정한 한자 박사님이에요!');
+    document.getElementById('win-modal').classList.add('show');
+  } else {
+    nextQuestion();
+  }
+}
+
+function startSet() {
+  qIndex = 0;
+  nextQuestion();
+}
+
+function openStudyModal() {
+  const pool = getLevelPool(currentLevel);
+  const grid = document.getElementById('study-grid');
+  grid.innerHTML = '';
+  document.getElementById('study-title').textContent = `📖 ${currentLevel}단계 한자 공부방 (${pool.length}자 · 누르면 읽어줘요!)`;
+
+  pool.forEach(h => {
+    const item = document.createElement('div');
+    item.className = 'study-item';
+    item.innerHTML = `
+      <span style="font-size:22px">${h.em}</span>
+      <span class="si-char hanja-char">${h.ch}</span>
+      <span class="si-read">${readingOf(h)}</span>
+      <span class="si-hint">${h.hint}</span>
+    `;
+    item.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (window.AinUI) AinUI.playSound('tap');
+      if (window.AinTTS) AinTTS.speak(`${readingOf(h)}. ${h.hint}`);
+    });
+    grid.appendChild(item);
+  });
+  document.getElementById('study-modal').classList.add('show');
+}
+
+// 이벤트 바인딩
+if (window.AinTTS) AinTTS.bindToggleButton(document.getElementById('tts-btn'));
+
+document.querySelectorAll('#level-bar .lvl-btn').forEach(b => {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('#level-bar .lvl-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentLevel = parseInt(b.dataset.lvl, 10);
+    startSet();
+  });
+});
+
+document.querySelectorAll('#mode-bar .mode-btn').forEach(b => {
+  b.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('#mode-bar .mode-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentMode = b.dataset.mode;
+    startSet();
+  });
+});
+
+document.getElementById('replay-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  speakQuestion();
+});
+
+document.getElementById('hint-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  if (!currentQ) return;
+  if (window.AinUI) AinUI.playSound('tap');
+  if (currentMode === 'wordCombine') {
+    const h = `${currentQ.items[0].em} ${readingOf(currentQ.items[0])} + ${currentQ.items[1].em} ${readingOf(currentQ.items[1])}`;
+    document.getElementById('q-hint').textContent = '💡 힌트: ' + h;
+    if (window.AinTTS) AinTTS.speak(`${readingOf(currentQ.items[0])}, 그리고 ${readingOf(currentQ.items[1])}를 찾아보세요!`);
+  } else {
+    const a = currentQ.answer;
+    document.getElementById('q-hint').textContent = `💡 ${a.em} ${a.hint}`;
+    if (window.AinTTS) AinTTS.speak(a.hint);
+  }
+});
+
+document.getElementById('open-study').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  openStudyModal();
+});
+document.getElementById('study-close').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  document.getElementById('study-modal').classList.remove('show');
+});
+document.getElementById('study-modal').addEventListener('pointerdown', (e) => {
+  if (e.target.id === 'study-modal') e.target.classList.remove('show');
+});
+
+document.getElementById('next-set-btn').addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  document.getElementById('win-modal').classList.remove('show');
+  startSet();
+});
+
+startSet();
+</script>
+</body>
+</html>

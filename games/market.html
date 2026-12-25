@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>짤랑짤랑 편의점 · 아인이의 놀이터</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏪</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/theme.css">
 <style>
 :root {
   --bg: #EFF6FF;
@@ -22,7 +22,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
 html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
 body {
-  font-family: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-family: var(--ain-font, 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif);
   background: radial-gradient(1000px 500px at 10% -10%, #DBEAFE 0%, transparent 60%),
               radial-gradient(800px 450px at 90% 10%, #FEF3C7 0%, transparent 60%),
               var(--bg);
@@ -31,7 +31,6 @@ body {
   padding: 6px 12px 10px;
 }
 
-/* 홈 버튼 */
 .home-btn {
   position: fixed; top: 8px; left: 8px; z-index: 50;
   background: rgba(255, 255, 255, 0.95); color: #475569;
@@ -41,22 +40,21 @@ body {
 }
 .home-btn:active { transform: scale(0.96); }
 
-/* 헤더 */
 .header {
   width: 100%; max-width: 980px; display: flex;
-  align-items: center; justify-content: space-between;
-  padding-left: 105px; min-height: 46px; flex-shrink: 0;
+  align-items: center; justify-content: space-between; gap: 8px;
+  padding-left: 105px; min-height: 46px; flex-shrink: 0; flex-wrap: wrap;
 }
+.header-left { display: flex; align-items: center; gap: 8px; }
 h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight: normal; }
 
-/* 단계 탭 */
 .level-tabs {
-  display: flex; gap: 6px; background: #E2E8F0; padding: 4px;
-  border-radius: 14px;
+  display: flex; gap: 4px; background: #E2E8F0; padding: 4px;
+  border-radius: 14px; flex-wrap: wrap;
 }
 .lvl-btn {
-  background: transparent; border: none; padding: 6px 12px;
-  border-radius: 10px; font-size: 14px; font-family: inherit;
+  background: transparent; border: none; padding: 6px 10px;
+  border-radius: 10px; font-size: 13px; font-family: inherit;
   color: #475569; cursor: pointer; white-space: nowrap;
 }
 .lvl-btn.active {
@@ -64,14 +62,12 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
   box-shadow: 0 2px 6px rgba(37,99,235,0.35);
 }
 
-/* 메인 게임 영역 */
 .main-area {
   width: 100%; max-width: 980px; flex: 1; min-height: 0;
   display: flex; gap: 14px; align-items: stretch; justify-content: center;
   padding: 2px 0;
 }
 
-/* 좌측: 편의점 계산대 (손님 & 물건) */
 .counter-pane {
   flex: 1.15; background: var(--panel); border-radius: 24px;
   border: 3px solid #BFDBFE; box-shadow: 0 8px 24px rgba(30,58,138,0.08);
@@ -79,7 +75,6 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
   justify-content: space-between; align-items: center; position: relative;
 }
 
-/* 손님 말풍선 */
 .customer-row {
   display: flex; align-items: center; justify-content: center;
   gap: 12px; width: 100%;
@@ -97,7 +92,6 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
   max-width: 320px; line-height: 1.4; word-break: keep-all; text-align: center;
 }
 
-/* 상품 및 바코드 스캔 영역 */
 .scan-area {
   width: 100%; background: #F8FAFC; border: 3px dashed #CBD5E1;
   border-radius: 22px; padding: 12px; display: flex; flex-direction: column;
@@ -112,17 +106,16 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
 }
 @keyframes pulse { 0%{transform:scale(0.96)} 100%{transform:scale(1.04)} }
 
-.item-display {
-  display: flex; align-items: center; gap: 14px;
-}
-.item-emoji {
-  font-size: clamp(56px, 8vh, 74px); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
-}
+.item-display { display: flex; align-items: center; gap: 14px; }
+.item-emoji { font-size: clamp(56px, 8vh, 74px); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); }
 .item-meta { display: flex; flex-direction: column; gap: 2px; }
 .item-name { font-size: clamp(19px, 2.8vh, 24px); color: var(--text); }
 .item-price { font-size: clamp(24px, 3.6vh, 32px); color: #DC2626; font-weight: bold; }
+.change-info {
+  background: #DCFCE7; border: 2px solid #86EFAC; color: #166534;
+  border-radius: 12px; padding: 4px 12px; font-size: 14px; display: none;
+}
 
-/* 우측: 계산 바구니 및 시각적 동전 틀 (핵심 개선!) */
 .cashier-pane {
   flex: 1.25; background: var(--panel); border-radius: 24px;
   border: 3px solid #FED7AA; box-shadow: 0 8px 24px rgba(249,115,22,0.08);
@@ -130,15 +123,12 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
   justify-content: space-between; gap: 8px;
 }
 
-/* 동전 빈칸 틀 (아이에게 직관적 정답 가이드 제공!) */
 .coin-tray-wrap {
   background: #FFFBEB; border: 3px solid #FDE68A; border-radius: 20px;
   padding: 10px 14px; flex: 1.1; display: flex; flex-direction: column;
   justify-content: space-between; min-height: 140px;
 }
-.tray-top-bar {
-  display: flex; justify-content: space-between; align-items: center;
-}
+.tray-top-bar { display: flex; justify-content: space-between; align-items: center; }
 .tray-title { font-size: 15px; color: #92400E; font-weight: bold; }
 .tray-sum-pill {
   font-size: 18px; font-weight: bold; color: #B45309;
@@ -146,13 +136,11 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
   border: 2px solid #FCD34D;
 }
 
-/* 동전 틀들이 배치되는 슬롯 컨테이너 */
 .slots-container {
   display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
   justify-content: center; padding: 8px 0; min-height: 80px;
 }
 
-/* 개별 동전 틀 (빈자리) */
 .coin-slot {
   width: 58px; height: 58px; border-radius: 50%;
   border: 3px dashed #CBD5E1; background: rgba(255,255,255,0.7);
@@ -160,28 +148,21 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
   font-size: 12px; color: #94A3B8; font-weight: bold;
   cursor: pointer; transition: all 0.15s ease; position: relative;
 }
-.coin-slot.bill-slot {
-  width: 90px; height: 56px; border-radius: 12px;
-}
-
-/* 동전이 쏙 들어갔을 때 (채워짐) */
+.coin-slot.bill-slot { width: 90px; height: 56px; border-radius: 12px; }
 .coin-slot.filled {
   border-style: solid; transform: scale(1.05); animation: popCoin 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 @keyframes popCoin { 0%{transform:scale(0.5)} 100%{transform:scale(1.05)} }
 
-/* 100원 동전 실물 스타일 */
 .coin-slot.c-100.filled {
   background: radial-gradient(circle at 35% 35%, #F8FAFC, #94A3B8);
   border-color: #64748B; color: #1E293B; box-shadow: 0 4px 8px rgba(0,0,0,0.18);
 }
-/* 500원 동전 실물 스타일 */
 .coin-slot.c-500.filled {
   width: 66px; height: 66px;
   background: radial-gradient(circle at 35% 35%, #FEF08A, #CA8A04);
   border-color: #A16207; color: #451A03; box-shadow: 0 4px 10px rgba(202,138,4,0.25);
 }
-/* 1000원 지폐 실물 스타일 */
 .coin-slot.c-1000.filled {
   background: linear-gradient(135deg, #DBEAFE, #60A5FA);
   border-color: #2563EB; color: #1E3A8A; box-shadow: 0 4px 8px rgba(37,99,235,0.2);
@@ -190,7 +171,6 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
 .coin-inner-text { font-size: 15px; font-weight: bold; }
 .coin-sub-text { font-size: 10px; opacity: 0.8; }
 
-/* 지갑 / 돈통 (동전 누르는 곳) */
 .wallet-shelf {
   background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 18px;
   padding: 8px; display: flex; gap: 10px; justify-content: center; align-items: center;
@@ -200,7 +180,7 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
   padding: 8px 12px; cursor: pointer; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 2px;
   font-family: inherit; box-shadow: 0 4px 0 #94A3B8; transition: transform 0.08s;
-  min-width: 68px;
+  min-width: 72px;
 }
 .coin-touch-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #94A3B8; }
 .coin-touch-btn.btn-100 { border-color: #94A3B8; color: #334155; }
@@ -210,7 +190,6 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
 .coin-touch-icon { font-size: 28px; line-height: 1; }
 .coin-touch-label { font-size: 15px; font-weight: bold; }
 
-/* 하단 버튼 */
 .action-row { display: flex; gap: 8px; }
 .bell-submit-btn {
   flex: 2; background: #16A34A; color: #FFF; border: none;
@@ -227,7 +206,6 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
 }
 .clear-btn:active { transform: translateY(2px); box-shadow: none; }
 
-/* 성공 축하 모달 */
 .modal-overlay {
   display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
   z-index: 100; align-items: center; justify-content: center; padding: 16px;
@@ -260,17 +238,20 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
 <a class="home-btn" href="../index.html">🏠 놀이터로</a>
 
 <header class="header">
-  <h1>🏪 짤랑짤랑 편의점</h1>
+  <div class="header-left">
+    <h1>🏪 짤랑짤랑 편의점</h1>
+    <button class="ain-tts-btn" id="tts-btn">🔊 소리 켬</button>
+  </div>
   <nav class="level-tabs" id="level-bar">
-    <button class="lvl-btn active" data-lvl="1">1단계 (100원 세기)</button>
-    <button class="lvl-btn" data-lvl="2">2단계 (500원 섞기)</button>
-    <button class="lvl-btn" data-lvl="3">3단계 (1,000원 지폐)</button>
-    <button class="lvl-btn" data-lvl="4">4단계 (사장님 도전)</button>
+    <button class="lvl-btn active" data-lvl="1">1단계 (100원)</button>
+    <button class="lvl-btn" data-lvl="2">2단계 (500원)</button>
+    <button class="lvl-btn" data-lvl="3">3단계 (1000원)</button>
+    <button class="lvl-btn" data-lvl="4">4단계 (거스름돈)</button>
+    <button class="lvl-btn" data-lvl="5">5단계 (사장님)</button>
   </nav>
 </header>
 
 <main class="main-area">
-  <!-- 좌측: 손님과 상품 -->
   <section class="counter-pane">
     <div class="customer-row">
       <div class="customer-avatar" id="c-avatar">🦖</div>
@@ -286,26 +267,23 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
           <span class="item-price" id="item-price">300원</span>
         </div>
       </div>
+      <div class="change-info" id="change-info">손님이 1,000원 냈어요 → 거스름돈 300원!</div>
     </div>
 
-    <div style="font-size:14px; color:#64748B;">
+    <div style="font-size:14px; color:#64748B;" id="helper-tip">
       💡 동전 빈칸 틀에 맞게 동전을 쏙쏙 넣어봐요!
     </div>
   </section>
 
-  <!-- 우측: 계산 바구니 (동전 틀) 및 지갑 -->
   <aside class="cashier-pane">
     <div class="coin-tray-wrap">
       <div class="tray-top-bar">
-        <span class="tray-title">🛒 계산 바구니</span>
+        <span class="tray-title" id="tray-title">🛒 계산 바구니</span>
         <span class="tray-sum-pill" id="tray-sum">0원 / 300원</span>
       </div>
-
-      <!-- 동전 틀들이 그려지는 핵심 영역 -->
       <div class="slots-container" id="slots-box"></div>
     </div>
 
-    <!-- 하단 동전 터치대 -->
     <div class="wallet-shelf" id="wallet-shelf">
       <button class="coin-touch-btn btn-100" id="btn-100" data-val="100">
         <span class="coin-touch-icon">🪙</span>
@@ -337,30 +315,21 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #1E3A8A; font-weight
   </div>
 </div>
 
+<script src="../common/ui.js"></script>
+<script src="../common/tts.js"></script>
+<script src="../common/progress.js"></script>
 <script>
 "use strict";
 
 const CUSTOMERS = ['🦖 티라노', '🦕 브라키오', '🐰 토끼', '🐻 곰돌이', '🐱 야옹이', '🐶 멍멍이', '🐼 판다'];
 
-const PRODUCTS = [
-  { name: '달콤 사탕', emoji: '🍭', price: 200, lvl: 1 },
-  { name: '초코 과자', emoji: '🍪', price: 300, lvl: 1 },
-  { name: '딸기 젤리', emoji: '🍓', price: 400, lvl: 1 },
-  { name: '신선한 우유', emoji: '🥛', price: 600, lvl: 2 },
-  { name: '바나나 우유', emoji: '🍌', price: 700, lvl: 2 },
-  { name: '딸기 도넛', emoji: '🍩', price: 800, lvl: 2 },
-  { name: '시원한 주스', emoji: '🧃', price: 1200, lvl: 3 },
-  { name: '삼각김밥', emoji: '🍙', price: 1500, lvl: 3 },
-  { name: '공룡 아이스크림', emoji: '🍦', price: 2000, lvl: 3 }
-];
-
 let currentLevel = 1;
 let currentItem = null;
 let currentTarget = 0;
-let expectedSlots = []; // [100, 100, 100] 등 목표 슬롯
-let filledSlots = [];   // 유저가 채운 슬롯 [100, null, ...]
+let expectedSlots = [];
+let filledSlots = [];
+let roundWon = false;
 
-/* 사운드 */
 let audioCtx = null;
 function playSound(type) {
   try {
@@ -379,9 +348,8 @@ function playSound(type) {
       osc.start(t + dt);
       osc.stop(t + dt + d);
     };
-
     if (type === 'beep') {
-      beep(1350, 0.08, 0, 'sine', 0.15); // 바코드 삑 소리
+      beep(1350, 0.08, 0, 'sine', 0.15);
     } else if (type === 'coin') {
       beep(880, 0.06, 0, 'triangle', 0.12);
       beep(1320, 0.09, 0.04, 'sine', 0.1);
@@ -396,41 +364,56 @@ function playSound(type) {
   } catch(e) {}
 }
 
+function decomposeSlots(amount) {
+  const res = [];
+  let rem = amount;
+  while (rem >= 1000) { res.push(1000); rem -= 1000; }
+  while (rem >= 500) { res.push(500); rem -= 500; }
+  while (rem >= 100) { res.push(100); rem -= 100; }
+  return res;
+}
+
 function startRound() {
-  // 손님 선택
+  roundWon = false;
   const c = CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
-  const [em, nm] = c.split(' ');
+  const [em] = c.split(' ');
   document.getElementById('c-avatar').textContent = em;
 
-  // 레벨에 맞는 상품 및 금액 분해
+  const changeInfo = document.getElementById('change-info');
+  changeInfo.style.display = 'none';
+  document.getElementById('tray-title').textContent = '🛒 계산 바구니';
+  document.getElementById('helper-tip').textContent = '💡 동전 빈칸 틀에 맞게 동전을 쏙쏙 넣어봐요!';
+
+  let speechText = '';
+
   if (currentLevel === 1) {
-    // 100원 동전 1~4개 (100원~400원)
-    const cnt = Math.floor(Math.random() * 4) + 1; // 1~4
+    const cnt = Math.floor(Math.random() * 4) + 1;
     const names = ['달콤 사탕', '초코 과자', '딸기 젤리', '풍선껌'];
     const emojis = ['🍭', '🍪', '🍓', '🎈'];
     currentItem = { name: names[cnt-1], emoji: emojis[cnt-1], price: cnt * 100 };
+    currentTarget = currentItem.price;
     expectedSlots = new Array(cnt).fill(100);
+    speechText = `${currentItem.name} ${cnt}백원이에요! 100원짜리 ${cnt}개 넣어주세요.`;
 
-    // 지갑 버튼 노출 제어 (1단계는 100원만 큼직하게)
     document.getElementById('btn-100').style.display = 'flex';
     document.getElementById('btn-500').style.display = 'none';
     document.getElementById('btn-1000').style.display = 'none';
 
   } else if (currentLevel === 2) {
-    // 500원 1개 + 100원 1~4개 (600원~900원) 또는 500원
-    const extra100 = Math.floor(Math.random() * 4); // 0~3
+    const extra100 = Math.floor(Math.random() * 4);
     const p = 500 + extra100 * 100;
     const names = ['신선한 우유', '바나나 우유', '초코 도넛', '딸기 주스'];
     const emojis = ['🥛', '🍌', '🍩', '🧃'];
     currentItem = { name: names[extra100], emoji: emojis[extra100], price: p };
+    currentTarget = p;
     expectedSlots = [500, ...new Array(extra100).fill(100)];
+    speechText = `${currentItem.name} ${p}원! 500원 큰 동전과 100원짜리로 채워볼까요?`;
 
     document.getElementById('btn-100').style.display = 'flex';
     document.getElementById('btn-500').style.display = 'flex';
     document.getElementById('btn-1000').style.display = 'none';
 
   } else if (currentLevel === 3) {
-    // 1000원 지폐 + 동전 (1100~2000원)
     const choices = [
       { p: 1200, slots: [1000, 100, 100], n: '시원한 주스', em: '🧃' },
       { p: 1500, slots: [1000, 500], n: '삼각김밥 세트', em: '🍙' },
@@ -439,41 +422,62 @@ function startRound() {
     ];
     const item = choices[Math.floor(Math.random() * choices.length)];
     currentItem = { name: item.n, emoji: item.em, price: item.p };
+    currentTarget = item.p;
     expectedSlots = item.slots;
+    speechText = `${item.n} ${item.p.toLocaleString()}원! 1000원 지폐와 동전을 넣어주세요.`;
 
     document.getElementById('btn-100').style.display = 'flex';
     document.getElementById('btn-500').style.display = 'flex';
     document.getElementById('btn-1000').style.display = 'flex';
 
   } else if (currentLevel === 4) {
-    // 4단계: 자유 사장님 모드 (틀 없이 스스로 맞추기)
-    const p = (Math.floor(Math.random() * 15) + 3) * 100; // 300~1700원
+    // 4단계 징검다리: 쉬운 거스름돈 (동전 틀과 함께 원리 이해!)
+    const changeCases = [
+      { n: '바나나 우유', em: '🍌', p: 700, paid: 1000 },
+      { n: '초코 도넛', em: '🍩', p: 800, paid: 1000 },
+      { n: '달콤 사탕', em: '🍭', p: 600, paid: 1000 },
+      { n: '신선한 우유', em: '🥛', p: 500, paid: 1000 },
+      { n: '삼각김밥', em: '🍙', p: 1300, paid: 2000 },
+      { n: '아이스크림', em: '🍦', p: 1500, paid: 2000 }
+    ];
+    const ch = changeCases[Math.floor(Math.random() * changeCases.length)];
+    const changeAmt = ch.paid - ch.p;
+    currentItem = { name: ch.n, emoji: ch.em, price: ch.p };
+    currentTarget = changeAmt;
+    expectedSlots = decomposeSlots(changeAmt);
+
+    changeInfo.style.display = 'block';
+    changeInfo.textContent = `손님이 ${ch.paid.toLocaleString()}원 냈어요 → 거스름돈 ${changeAmt.toLocaleString()}원!`;
+    document.getElementById('tray-title').textContent = '🪙 거슬러 줄 돈';
+    speechText = `${ch.paid.toLocaleString()}원 여기 있어요! 거스름돈 ${changeAmt.toLocaleString()}원 주세요.`;
+
+    document.getElementById('btn-100').style.display = 'flex';
+    document.getElementById('btn-500').style.display = 'flex';
+    document.getElementById('btn-1000').style.display = 'none';
+
+  } else {
+    // 5단계: 자유 사장님 모드
+    const p = (Math.floor(Math.random() * 15) + 3) * 100;
     currentItem = { name: '깜짝 선물상자', emoji: '🎁', price: p };
-    expectedSlots = null; // 틀 없이 자유 계산
+    currentTarget = p;
+    expectedSlots = null;
+    speechText = `${p.toLocaleString()}원에 맞게 스스로 돈을 올려주세요!`;
+    document.getElementById('helper-tip').textContent = '🌟 사장님 도전! 틀 없이 스스로 금액을 맞춰봐요!';
 
     document.getElementById('btn-100').style.display = 'flex';
     document.getElementById('btn-500').style.display = 'flex';
     document.getElementById('btn-1000').style.display = 'flex';
   }
 
-  currentTarget = currentItem.price;
   filledSlots = expectedSlots ? new Array(expectedSlots.length).fill(null) : [];
 
   document.getElementById('item-emoji').textContent = currentItem.emoji;
   document.getElementById('item-name').textContent = currentItem.name;
   document.getElementById('item-price').textContent = `${currentItem.price.toLocaleString()}원`;
-
-  if (currentLevel === 1) {
-    document.getElementById('c-speech').textContent = `${currentItem.name} ${expectedSlots.length}백원이에요! 100원짜리 ${expectedSlots.length}개 넣어주세요.`;
-  } else if (currentLevel === 2) {
-    document.getElementById('c-speech').textContent = `500원짜리 큰 동전과 100원짜리로 채워볼까요?`;
-  } else if (currentLevel === 3) {
-    document.getElementById('c-speech').textContent = `1,000원 지폐와 동전을 쏙쏙 넣어주세요!`;
-  } else {
-    document.getElementById('c-speech').textContent = `${currentTarget.toLocaleString()}원에 맞게 돈을 올려주세요!`;
-  }
+  document.getElementById('c-speech').textContent = speechText;
 
   playSound('beep');
+  if (window.AinTTS) AinTTS.speak(speechText);
   renderSlots();
 }
 
@@ -484,7 +488,6 @@ function renderSlots() {
   let currentSum = 0;
 
   if (expectedSlots) {
-    // 1~3단계: 직관적인 동전 틀 방식!
     expectedSlots.forEach((val, idx) => {
       const isFilled = filledSlots[idx] !== null;
       if (isFilled) currentSum += filledSlots[idx];
@@ -499,24 +502,18 @@ function renderSlots() {
           <span class="coin-sub-text">${val >= 1000 ? '원(지폐)' : '원'}</span>
         `;
         slot.title = '누르면 동전을 빼요';
-        slot.onclick = () => {
+        slot.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
           playSound('remove');
           filledSlots[idx] = null;
           renderSlots();
-        };
+        });
       } else {
-        // 비어있는 틀 (가이드)
-        slot.innerHTML = `
-          <span>${val >= 1000 ? '💵 1,000' : '🪙 ' + val}</span>
-        `;
-        slot.title = `${val}원짜리 넣는 자리`;
+        slot.innerHTML = `<span>${val >= 1000 ? '💵 1,000' : '🪙 ' + val}</span>`;
       }
-
       box.appendChild(slot);
     });
-
   } else {
-    // 4단계: 자유 모드
     currentSum = filledSlots.reduce((a, b) => a + b, 0);
     filledSlots.forEach((val, idx) => {
       const slot = document.createElement('div');
@@ -526,23 +523,21 @@ function renderSlots() {
         <span class="coin-inner-text">${val >= 1000 ? '1,000' : val}</span>
         <span class="coin-sub-text">원</span>
       `;
-      slot.onclick = () => {
+      slot.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
         playSound('remove');
         filledSlots.splice(idx, 1);
         renderSlots();
-      };
+      });
       box.appendChild(slot);
     });
-
     if (filledSlots.length === 0) {
       box.innerHTML = '<span style="color:#94A3B8; font-size:15px;">아래에서 동전과 지폐를 눌러 올려주세요!</span>';
     }
   }
 
-  // 합계 표시 업데이트
   const sumEl = document.getElementById('tray-sum');
   sumEl.textContent = `${currentSum.toLocaleString()}원 / ${currentTarget.toLocaleString()}원`;
-
   if (currentSum === currentTarget && currentTarget > 0) {
     sumEl.style.color = '#10B981';
     sumEl.style.borderColor = '#10B981';
@@ -553,51 +548,51 @@ function renderSlots() {
 }
 
 function handleAddMoney(val) {
-  playSound('coin');
-
+  if (roundWon) return;
   if (expectedSlots) {
-    // 1~3단계: 해당 금액에 맞는 빈 슬롯 찾기
     const targetIdx = expectedSlots.findIndex((expectedVal, idx) => expectedVal === val && filledSlots[idx] === null);
     if (targetIdx !== -1) {
+      playSound('coin');
       filledSlots[targetIdx] = val;
     } else {
-      // 자리가 없을 때
       playSound('wrong');
-      alert(`앗! 지금은 ${val}원 자리가 없어요. 빈칸을 확인해보세요!`);
+      if (window.AinUI) AinUI.showToast(`지금은 ${val}원 빈칸이 없어요! 다른 동전을 골라볼까요?`, { type: 'warn', emoji: '🪙' });
       return;
     }
   } else {
-    // 4단계 자유 모드
+    playSound('coin');
     filledSlots.push(val);
   }
-
   renderSlots();
-
-  // 만약 모든 슬롯이 다 찼다면 자동 피드백
   checkAutoWin();
+}
+
+function triggerWin() {
+  if (roundWon) return;
+  roundWon = true;
+  playSound('win');
+  if (window.AinUI) AinUI.launchConfetti(26);
+  if (window.AinProgress) AinProgress.recordWin('market', 1);
+  const desc = currentLevel === 4
+    ? `거스름돈 ${currentTarget.toLocaleString()}원을 딱 맞게 드렸어요! 아인이 최고! 🎉`
+    : `${currentTarget.toLocaleString()}원을 딱 맞게 계산했어요! 아인이 최고! 🎉`;
+  if (window.AinTTS) AinTTS.speak('딩동댕! 계산 완료! 정말 잘했어요!');
+  document.getElementById('win-desc').textContent = desc;
+  document.getElementById('win-modal').classList.add('show');
 }
 
 function checkAutoWin() {
   const currentSum = expectedSlots
     ? filledSlots.reduce((a, b) => a + (b || 0), 0)
     : filledSlots.reduce((a, b) => a + b, 0);
-
   if (currentSum === currentTarget) {
-    setTimeout(() => {
-      playSound('win');
-      document.getElementById('win-desc').textContent = `${currentTarget.toLocaleString()}원을 딱 맞게 계산했어요! 아인이 최고! 🎉`;
-      document.getElementById('win-modal').classList.add('show');
-    }, 250);
+    setTimeout(triggerWin, 250);
   }
 }
 
 function resetTray() {
   playSound('remove');
-  if (expectedSlots) {
-    filledSlots = new Array(expectedSlots.length).fill(null);
-  } else {
-    filledSlots = [];
-  }
+  filledSlots = expectedSlots ? new Array(expectedSlots.length).fill(null) : [];
   renderSlots();
 }
 
@@ -607,21 +602,22 @@ function submitCheck() {
     : filledSlots.reduce((a, b) => a + b, 0);
 
   if (currentSum === currentTarget) {
-    playSound('win');
-    document.getElementById('win-desc').textContent = `${currentTarget.toLocaleString()}원을 완벽하게 맞췄어요! 딩동댕!`;
-    document.getElementById('win-modal').classList.add('show');
+    triggerWin();
   } else if (currentSum < currentTarget) {
     playSound('wrong');
     const diff = currentTarget - currentSum;
-    alert(`돈이 조금 모자라요! ${diff.toLocaleString()}원 더 넣어볼까요?`);
+    if (window.AinUI) AinUI.showToast(`돈이 조금 모자라요! ${diff.toLocaleString()}원 더 넣어볼까요?`, { type: 'warn', emoji: '🪙' });
+    if (window.AinTTS) AinTTS.speak(`${diff}원 더 넣어볼까요?`);
   } else {
     playSound('wrong');
     const diff = currentSum - currentTarget;
-    alert(`돈이 조금 많아요! ${diff.toLocaleString()}원 빼볼까요?`);
+    if (window.AinUI) AinUI.showToast(`돈이 조금 많아요! ${diff.toLocaleString()}원 빼볼까요?`, { type: 'error', emoji: '😅' });
+    if (window.AinTTS) AinTTS.speak(`${diff}원 빼볼까요?`);
   }
 }
 
-// 이벤트 등록
+if (window.AinTTS) AinTTS.bindToggleButton(document.getElementById('tts-btn'));
+
 document.querySelectorAll('#level-bar .lvl-btn').forEach(b => {
   b.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -632,41 +628,24 @@ document.querySelectorAll('#level-bar .lvl-btn').forEach(b => {
   });
 });
 
-document.getElementById('btn-100').addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  handleAddMoney(100);
-});
-document.getElementById('btn-500').addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  handleAddMoney(500);
-});
-document.getElementById('btn-1000').addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  handleAddMoney(1000);
-});
+document.getElementById('btn-100').addEventListener('pointerdown', (e) => { e.preventDefault(); handleAddMoney(100); });
+document.getElementById('btn-500').addEventListener('pointerdown', (e) => { e.preventDefault(); handleAddMoney(500); });
+document.getElementById('btn-1000').addEventListener('pointerdown', (e) => { e.preventDefault(); handleAddMoney(1000); });
 
 document.getElementById('scan-btn').addEventListener('pointerdown', (e) => {
   e.preventDefault();
   playSound('beep');
+  if (window.AinTTS && currentItem) AinTTS.speak(`${currentItem.name}, ${currentItem.price}원입니다!`);
 });
 
-document.getElementById('clear-btn').addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  resetTray();
-});
-
-document.getElementById('submit-btn').addEventListener('pointerdown', (e) => {
-  e.preventDefault();
-  submitCheck();
-});
-
+document.getElementById('clear-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); resetTray(); });
+document.getElementById('submit-btn').addEventListener('pointerdown', (e) => { e.preventDefault(); submitCheck(); });
 document.getElementById('next-btn').addEventListener('pointerdown', (e) => {
   e.preventDefault();
   document.getElementById('win-modal').classList.remove('show');
   startRound();
 });
 
-// 시작
 startRound();
 </script>
 </body>

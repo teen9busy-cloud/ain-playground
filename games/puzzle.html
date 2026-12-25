@@ -633,6 +633,7 @@ function win(){
   SFX.clear(); confetti();
   document.getElementById('win-msg').textContent=
     `${LEVELS[levelIdx].l} 완성! 정말 잘했어요!`;
+  if(window.AinProgress) AinProgress.recordWin('puzzle', 1);
   document.getElementById('win').classList.add('on');
 }
 function nextHarder(){
@@ -653,5 +654,6 @@ function confetti(){
   }
 }
 </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>

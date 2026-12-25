@@ -527,7 +527,8 @@
         }
 
         function showResult() {
-            showScreen('screen-result');
+            if(window.AinProgress) AinProgress.recordWin('world-flags', 1);
+  showScreen('screen-result');
             const title = document.getElementById('r-title');
             const desc = document.getElementById('r-desc');
             
@@ -542,5 +543,6 @@
             desc.innerText = `10문제 중에서 ${rightCount}문제를 맞혔어요.`;
         }
     </script>
+<script src="../common/progress.js"></script>
 </body>
 </html>
