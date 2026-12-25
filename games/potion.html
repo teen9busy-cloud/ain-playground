@@ -300,6 +300,7 @@ h1 { font-size: clamp(20px, 3.2vh, 26px); margin: 0; color: #6B21A8; font-weight
 </div>
 
 <script src="../common/ui.js"></script>
+<script src="../common/voice-map.js"></script>
 <script src="../common/tts.js"></script>
 <script src="../common/progress.js"></script>
 <script>
@@ -522,7 +523,7 @@ function checkSubmit() {
   if (correct) {
     playSound('win');
     if (window.AinUI) AinUI.launchConfetti(26);
-    if (window.AinTTS) AinTTS.speak('짜잔! ' + currentRecipe.name + ' 완성! 정말 잘했어요!');
+    if (window.AinTTS) AinTTS.speak('딩동댕! 정말 잘했어요!');
     if (window.AinProgress) AinProgress.recordWin('potion', 1);
     document.getElementById('win-desc').textContent = `${currentRecipe.name}을 완벽한 색깔로 만들었어요! 최고예요!`;
     document.getElementById('win-modal').classList.add('show');

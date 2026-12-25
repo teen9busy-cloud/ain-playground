@@ -313,6 +313,7 @@ h1 { font-size: clamp(20px, 3vh, 26px); margin: 0; color: #9F1239; font-weight: 
 </div>
 
 <script src="../common/ui.js"></script>
+<script src="../common/voice-map.js"></script>
 <script src="../common/tts.js"></script>
 <script src="../common/progress.js"></script>
 <script>
@@ -461,11 +462,11 @@ function readingOf(h) {
 function speakQuestion() {
   if (!window.AinTTS || !currentQ) return;
   if (currentMode === 'findHanja') {
-    AinTTS.speak(`${readingOf(currentQ.answer)}! ${readingOf(currentQ.answer)} 한자를 찾아보세요.`);
+    AinTTS.speak(readingOf(currentQ.answer));
   } else if (currentMode === 'findRead') {
     AinTTS.speak('이 한자는 어떻게 읽을까요? 힌트를 눌러볼 수도 있어요.');
   } else {
-    AinTTS.speak(`${currentQ.word}! ${currentQ.meaning}. 두 글자를 순서대로 골라 합체해 보세요!`);
+    AinTTS.speak(`${currentQ.word}! ${currentQ.meaning}!`);
   }
 }
 
@@ -545,7 +546,7 @@ function handleSingleChoice(opt, btn) {
     locked = true;
     btn.classList.add('correct');
     if (window.AinUI) AinUI.playSound('good');
-    if (window.AinTTS) AinTTS.speak(`딩동댕! ${readingOf(ans)}!`);
+    if (window.AinTTS) AinTTS.speakSequence([readingOf(ans), '딩동댕! 정말 잘했어요!']);
     document.getElementById('q-hint').textContent = `🎉 정답! ${ans.ch} (${readingOf(ans)}) — ${ans.hint}`;
     setTimeout(advanceSet, 950);
   } else {
@@ -554,7 +555,7 @@ function handleSingleChoice(opt, btn) {
       AinUI.playSound('wrong');
       AinUI.showToast(`앗! ${opt.ch}는 "${readingOf(opt)}"이에요. 다시 찾아볼까요?`, { type: 'warn', emoji: '🤔' });
     }
-    if (window.AinTTS) AinTTS.speak(`그건 ${readingOf(opt)}이에요. 다시 골라볼까요?`);
+    if (window.AinTTS) AinTTS.speakSequence([readingOf(opt), '다시 한 번 골라볼까요?']);
     setTimeout(() => btn.classList.remove('wrong'), 450);
   }
 }
@@ -624,11 +625,11 @@ function handleWordPick(opt, btn) {
 
     if (stepIdx === 1) {
       locked = true;
-      if (window.AinTTS) AinTTS.speak(`합체 성공! ${currentQ.word}! ${currentQ.meaning}!`);
+      if (window.AinTTS) AinTTS.speakSequence([`${currentQ.word}! ${currentQ.meaning}!`, '딩동댕! 정말 잘했어요!']);
       document.getElementById('q-hint').textContent = `🎉 합체 성공! ${currentQ.chars.join('')} (${currentQ.word})`;
       setTimeout(advanceSet, 1000);
     } else {
-      if (window.AinTTS) AinTTS.speak(`${readingOf(opt)}! 이제 두 번째 글자를 골라요!`);
+      if (window.AinTTS) AinTTS.speak(readingOf(opt));
     }
   } else {
     btn.classList.add('wrong');
@@ -678,7 +679,7 @@ function openStudyModal() {
     item.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       if (window.AinUI) AinUI.playSound('tap');
-      if (window.AinTTS) AinTTS.speak(`${readingOf(h)}. ${h.hint}`);
+      if (window.AinTTS) AinTTS.speak(readingOf(h));
     });
     grid.appendChild(item);
   });
