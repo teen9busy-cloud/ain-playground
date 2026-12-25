@@ -6,7 +6,7 @@
 <title>하늘 천! 한자 탐험 · 아인이의 놀이터</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🀄</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../common/theme.css">
+<link rel="stylesheet" href="../common/theme.css?v=20261225b">
 <style>
 :root {
   --bg: #FFF7ED;
@@ -312,10 +312,10 @@ h1 { font-size: clamp(20px, 3vh, 26px); margin: 0; color: #9F1239; font-weight: 
   </div>
 </div>
 
-<script src="../common/ui.js"></script>
-<script src="../common/voice-map.js"></script>
-<script src="../common/tts.js"></script>
-<script src="../common/progress.js"></script>
+<script src="../common/ui.js?v=20261225b"></script>
+<script src="../common/voice-map.js?v=20261225b"></script>
+<script src="../common/tts.js?v=20261225b"></script>
+<script src="../common/progress.js?v=20261225b"></script>
 <script>
 "use strict";
 
@@ -545,17 +545,27 @@ function handleSingleChoice(opt, btn) {
   if (opt.ch === ans.ch) {
     locked = true;
     btn.classList.add('correct');
-    if (window.AinUI) AinUI.playSound('good');
-    if (window.AinTTS) AinTTS.speakSequence([readingOf(ans), '딩동댕! 정말 잘했어요!']);
     document.getElementById('q-hint').textContent = `🎉 정답! ${ans.ch} (${readingOf(ans)}) — ${ans.hint}`;
-    setTimeout(advanceSet, 950);
+    setTimeout(advanceSet, 1500);
+    try {
+      if (window.AinUI) AinUI.playSound('good');
+      if (window.AinTTS) {
+        if (typeof AinTTS.speakSequence === 'function') AinTTS.speakSequence([readingOf(ans), '딩동댕! 정말 잘했어요!']);
+        else AinTTS.speak(readingOf(ans));
+      }
+    } catch (e) {}
   } else {
     btn.classList.add('wrong');
-    if (window.AinUI) {
-      AinUI.playSound('wrong');
-      AinUI.showToast(`앗! ${opt.ch}는 "${readingOf(opt)}"이에요. 다시 찾아볼까요?`, { type: 'warn', emoji: '🤔' });
-    }
-    if (window.AinTTS) AinTTS.speakSequence([readingOf(opt), '다시 한 번 골라볼까요?']);
+    try {
+      if (window.AinUI) {
+        AinUI.playSound('wrong');
+        AinUI.showToast(`앗! ${opt.ch}는 "${readingOf(opt)}"이에요. 다시 찾아볼까요?`, { type: 'warn', emoji: '🤔' });
+      }
+      if (window.AinTTS) {
+        if (typeof AinTTS.speakSequence === 'function') AinTTS.speakSequence([readingOf(opt), '다시 한 번 골라볼까요?']);
+        else AinTTS.speak(readingOf(opt));
+      }
+    } catch (e) {}
     setTimeout(() => btn.classList.remove('wrong'), 450);
   }
 }
@@ -625,11 +635,16 @@ function handleWordPick(opt, btn) {
 
     if (stepIdx === 1) {
       locked = true;
-      if (window.AinTTS) AinTTS.speakSequence([`${currentQ.word}! ${currentQ.meaning}!`, '딩동댕! 정말 잘했어요!']);
       document.getElementById('q-hint').textContent = `🎉 합체 성공! ${currentQ.chars.join('')} (${currentQ.word})`;
-      setTimeout(advanceSet, 1000);
+      setTimeout(advanceSet, 1600);
+      try {
+        if (window.AinTTS) {
+          if (typeof AinTTS.speakSequence === 'function') AinTTS.speakSequence([`${currentQ.word}! ${currentQ.meaning}!`, '딩동댕! 정말 잘했어요!']);
+          else AinTTS.speak(`${currentQ.word}! ${currentQ.meaning}!`);
+        }
+      } catch (e) {}
     } else {
-      if (window.AinTTS) AinTTS.speak(readingOf(opt));
+      try { if (window.AinTTS) AinTTS.speak(readingOf(opt)); } catch (e) {}
     }
   } else {
     btn.classList.add('wrong');
